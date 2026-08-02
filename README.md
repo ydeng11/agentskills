@@ -1,6 +1,6 @@
-# Personal Codex skills
+# agentskills
 
-This repository stores independently installable Codex skills under `skills/`.
+My personal library of installable skills for agents — Codex, Claude, or any agent runtime.
 
 ```text
 skills/
@@ -13,7 +13,7 @@ skills/
 tests/
 ```
 
-Install a skill by copying or symlinking its directory into the `skills/` folder under `CODEX_HOME` (normally `~/.codex/skills/`), then restart Codex so the skill catalog refreshes.
+Install a skill by copying or symlinking its directory into the `skills/` folder under your agent's skill home. For Codex that is `CODEX_HOME` (normally `~/.codex/skills/`); restart the agent afterwards so the skill catalog refreshes.
 
 ## Skills
 
