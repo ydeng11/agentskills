@@ -1,0 +1,4 @@
+interface:
+  display_name: "Music Collection Curator"
+  short_description: "Choose valuable releases and reduce collection overlap"
+  default_prompt: "Use $music-collection-curator to assess this artist folder, research valuable releases and gaps, and build a balanced curated copy."

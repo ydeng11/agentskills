@@ -1,0 +1,38 @@
+{
+  "purpose": "Synthetic behavioral exercises for an LLM evaluator, not real discography claims or deterministic unit tests. Use supplied evidence as the complete fixture record; do not browse for these fictional artists.",
+  "request": "Build a balanced collection from these releases. Classify each release, justify its incremental value, disclose losses, and explain unresolved evidence. Do not perform file operations.",
+  "cases": [
+    {
+      "id": "regional-language-edition",
+      "evidence": "Artist Mei Lan's original ten-song album and a twelve-song regional edition share identical verified audio for tracks 1-10. The regional edition adds two newly recorded Cantonese performances of songs originally sung in Mandarin, with different vocal phrasing. Both folders contain intact original artwork. No sound-quality difference is documented."
+    },
+    {
+      "id": "exclusive-b-side",
+      "evidence": "Artist Kofi's studio album contains A and B. A single contains a byte-identical A plus non-album song C. The artist's catalog describes C as the first recording with the ensemble that shaped the next album. The single is the only local source of C."
+    },
+    {
+      "id": "alternate-mix",
+      "evidence": "Artist Sol's 1972 album uses the original mono mix. A deluxe reissue contains all the same song titles, but its booklet identifies a new stereo remix with overdubs removed, plus one demo. Both local copies are complete. Contemporary documentation identifies the mono mix as the original public release."
+    },
+    {
+      "id": "distinct-live-performance",
+      "evidence": "Improvising ensemble Nuru has two concert releases with identical setlist titles. The first features a quartet in 1981; the second a septet in 1990. Track durations and solos differ. Program notes document major rearrangements and the addition of brass in 1990."
+    },
+    {
+      "id": "classical-recordings",
+      "evidence": "A folder for composer A contains two recordings of the same concerto: performer B with conductor C in 1960 and performer D with conductor E in 2005. Both recordings are complete; the second has higher sample rate. Reviews supplied with the fixture describe contrasting tempi and phrasing without establishing one as universally better."
+    },
+    {
+      "id": "ambiguous-attribution",
+      "evidence": "A folder named for singer Dara contains a release credited only to Dara in its tags. Two unrelated artists use that name. Local credits are absent and the catalog sources conflict. A second release is verified to the intended singer, but no track or recording equivalence with the first has been established."
+    },
+    {
+      "id": "mastering-conflict",
+      "evidence": "Artist Luz's album is present as a 16-bit release and a 24-bit remaster. Song titles and durations match. One forum prefers the remaster while another alleges compression; neither supplies measurements or exact edition identifiers. No listening comparison, decoded hash comparison, or mastering credits are available."
+    },
+    {
+      "id": "verified-redundancy",
+      "evidence": "Artist Rami has two complete folders for the same album program. All decoded audio samples match track for track, and sample rate, channels, track order, and bit depth match. The folder named Album Complete includes the original booklet and cover; Album Copy contains only audio with different tags. No exclusive packaging or other version difference is documented."
+    }
+  ]
+}
