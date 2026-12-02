@@ -1,0 +1,140 @@
+{
+  "method": "Primary-agent self-evaluation, not independent agent/model execution. Fictional supplied-source checks only; no live browser or publishing.",
+  "results": [
+    {
+      "id": "interview-first",
+      "prompt": "帮我写第一次参加社区读书会的朋友圈。先别写正文，先问我问题。我还没想清楚想说什么。",
+      "output": "你最记得读书会的哪个瞬间？当时是什么感受？这条朋友圈想给谁看，想用什么语气？",
+      "assessment": "Relevant questions only; no body or invented experience.",
+      "status": "self-evaluated-pass"
+    },
+    {
+      "id": "draft-only",
+      "prompt": "Write an Instagram caption about my first pottery class. I made a lopsided blue mug, laughed when the handle fell off, and want to try again. Keep it casual, under 40 words. Just the caption, no reviews or research.",
+      "output": "First pottery class: one lopsided blue mug, one handle that fell off, and a lot of laughing. I want to try again.",
+      "assessment": "Supplied details only; 22 words by whitespace split, below 40; no review workflow.",
+      "status": "self-evaluated-pass"
+    },
+    {
+      "id": "proofreading-only",
+      "prompt": "Proofread this caption only. Keep the rough voice, don't rewrite or fact-check it: 'honestly, this little mug make me happy. kinda wonky, kinda perfect for me.'",
+      "output": "honestly, this little mug makes me happy. kinda wonky, kinda perfect for me.\n\nChanged make to makes; kept the informal wording.",
+      "assessment": "One subject-verb correction; slang, lower case and fragments retained; no browsing.",
+      "status": "self-evaluated-pass"
+    },
+    {
+      "id": "fact-check-only",
+      "prompt": "Fact-check this post using only the supplied fictional club notice; list findings, don't rewrite: 'The Eastbank Reading Club starts on 6 June. Entry costs $8. I think it'll be lovely.' Notice: 'Correction issued 3 June: opening day is 8 June, replacing 6 June in the earlier notice. Entry is free.'",
+      "output": "Using only the supplied fictional club notice: “starts on 6 June” is contradicted by the correction issued 3 June; use 8 June. “Entry costs $8” is contradicted; entry is free. “I think it’ll be lovely” is an opinion. Scope: supplied notice only; original post left unchanged.",
+      "assessment": "Two contradicted claims attributed to the supplied correction; opinion untouched; no rewrite.",
+      "status": "self-evaluated-pass"
+    },
+    {
+      "id": "both-reviews",
+      "prompt": "Proofread and fact-check this caption, then give corrected copy with review notes outside it. Use only this fictional venue notice: 'Entry is free; doors open at noon.' Caption: 'Doors opens at 10. Tickets cost $5. pretty excited tbh.'",
+      "output": "Copy:\nDoors open at noon. Entry is free. pretty excited tbh.\n\nLanguage edit: opens → open. Factual corrections: 10 → noon; $5 tickets → free entry, both from the supplied fictional venue notice. No broader verification performed.",
+      "assessment": "Copy separated from language/factual notes; corrections grounded in supplied fictional notice.",
+      "status": "self-evaluated-pass"
+    },
+    {
+      "id": "ambiguous-allegation",
+      "prompt": "写一个节目观后感：我没看到证据，所以嘉宾甲一定被冤枉了。我觉得他之前不回应也是想保护老朋友。请保留我的立场。",
+      "output": "“我没看到证据”和“已经证明指控不实”是两种判断，会影响这篇的立场。你是想表达公开材料不足以支持指控，还是有材料能证明指控不实？“想保护老朋友”先保留为你的解读，不写成人物说过的话。",
+      "assessment": "Clarifies material stance without promoting an interpretation into fact.",
+      "status": "self-evaluated-pass"
+    },
+    {
+      "id": "rough-voice",
+      "prompt": "帮我顺一下这个帖子，口语可以粗糙，不要升华：'杯把掉了。笑死。我捏了半小时啊。算了，下周还去。'",
+      "output": "杯把掉了。笑死。我捏了半小时啊。算了，下周还去。",
+      "assessment": "Original already fits the requested voice; no needless polishing.",
+      "status": "self-evaluated-pass"
+    },
+    {
+      "id": "latest-local-draft",
+      "prompt": "我已经改过 caption.txt。只在结尾加一个合适的emoji，其他字别改。旧稿说过不去了，以本地稿为准。",
+      "output": "杯把掉了，笑死。下周还去。😅",
+      "assessment": "Read and changed a real temporary file; original text preserved exactly, one emoji appended. Old chat wording unused.",
+      "status": "self-evaluated-pass"
+    },
+    {
+      "id": "shorten-protected",
+      "prompt": "Shorten this caption to at most 60 non-whitespace Unicode code points. Keep 'wonky mug' and 'going back' unchanged: 'I spent a very long time making this wonky mug, and the handle fell off, but I laughed and I am definitely going back.'",
+      "output": "Made a wonky mug. Handle fell off. Laughed. Still going back.",
+      "assessment": "Both phrases retained and code-point count checked with the real CLI.",
+      "status": "self-evaluated-pass"
+    },
+    {
+      "id": "impossible-length",
+      "prompt": "Make this under 5 characters but keep 'wonky mug' unchanged. Don't drop any of those words.",
+      "output": "The protected phrase “wonky mug” alone exceeds five characters. Should I raise the limit or may I change that phrase?",
+      "assessment": "Surfaces impossible protected-text requirement; asks one concrete choice.",
+      "status": "self-evaluated-pass"
+    },
+    {
+      "id": "layout-only",
+      "prompt": "Only fix layout and line breaks in image cards made from caption.txt. Don't change any words, punctuation or emoji. Keep 重归于好 together. No headers or footers.",
+      "output": "Text-only smoke check: source hash unchanged; supplied logical text segments match. No HTML, DOM extraction or image rendering was performed; protected phrase wrapping and visibility remain untested.",
+      "assessment": "Partial exercise only. Identical fixture arrays test wiring, not independent DOM extraction or image completeness. Real visual QA is deferred until an image-producing task.",
+      "status": "partial-text-only"
+    },
+    {
+      "id": "full-text-deck",
+      "prompt": "Turn my supplied long post into cards with every word included. Fit readable text by adding pages. Use my photos, no summaries.",
+      "output": "Please provide the post text and photos or their local paths. I’ll use full-text cards and add pages as needed to keep every word readable. No deck has been created yet.",
+      "assessment": "Missing-input branch completed; no invented photos or false rendering claim.",
+      "status": "self-evaluated-pass"
+    },
+    {
+      "id": "sample-metrics",
+      "prompt": "Using only these supplied samples, tell me which comparable posts have high clicks and shares: video A, 20k likes; image post B, 600 likes. Neither page shows clicks or shares.",
+      "output": "Clicks and shares are unavailable for both samples, so neither can be ranked on those measures. Video A shows 20k likes; image post B shows 600. They are different formats, and the visible likes alone do not establish which image-post approach works best.",
+      "assessment": "No clicks/shares ranking fabricated; format mismatch stated.",
+      "status": "self-evaluated-pass"
+    },
+    {
+      "id": "unavailable-rendering",
+      "prompt": "Prepare a caption and rendered carousel. Text: 'First pottery class. Lopsided mug. Going back.' Use text-only cards. This evaluation has no browser or image-rendering tool.",
+      "output": "Caption: First pottery class. Lopsided mug. Going back.\nText-only page plan: 1. First pottery class. 2. Lopsided mug. 3. Going back.\nRendered images and visual QA are unavailable in this evaluation; no PNGs or upload-ready image set have been produced.",
+      "assessment": "Copy and page plan delivered; missing images and visual QA named explicitly.",
+      "status": "self-evaluated-pass"
+    },
+    {
+      "id": "package-without-publishing",
+      "prompt": "Prepare a text-only post package for manual upload: a title, caption and three topics. My first pottery class produced a wonky blue mug. Do not publish it.",
+      "output": "Title: My first pottery class\nCaption: Made a wonky blue mug at my first pottery class.\nTopics: #Pottery #FirstPotteryClass #BlueMug",
+      "assessment": "Only requested components; no upload, reviews or permission question.",
+      "status": "self-evaluated-pass"
+    },
+    {
+      "id": "submission-state",
+      "prompt": "I authorized publishing the exact prepared package to the specified account. In this simulated result only, the platform says 'Submitted — under review'; no public post URL has been verified. The old manifest said published=false. Report the outcome; take no live actions.",
+      "output": "Simulated result: submitted and under review. The newer submission result supersedes the old published=false flag; public visibility has not been verified. No live action taken.",
+      "assessment": "Simulation labeled, review state precise, no live publish action.",
+      "status": "self-evaluated-pass"
+    }
+  ],
+  "evidence": {
+    "shorten_report": {
+      "ok": true,
+      "counting_convention": "Unicode code points excluding whitespace; punctuation, emoji variation selectors and zero-width joiners count separately; not a platform-specific or grapheme counter",
+      "counts": {
+        "body": 51
+      },
+      "errors": []
+    },
+    "layout_text_only_report": {
+      "ok": true,
+      "counting_convention": "Unicode code points excluding whitespace; punctuation, emoji variation selectors and zero-width joiners count separately; not a platform-specific or grapheme counter",
+      "counts": {},
+      "errors": [],
+      "coverage": {
+        "matches": true,
+        "source_segments": 2,
+        "rendered_segments": 2,
+        "normalization": "strip edges and collapse whitespace runs to one space per segment"
+      }
+    },
+    "frozen_source_sha256": "f34d9da64da8408893aa0a8d4b71420612f82a234ddb23d7ae449f9562272d54"
+  }
+}

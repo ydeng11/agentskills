@@ -1,0 +1,4 @@
+interface:
+  display_name: "Social Post Writer"
+  short_description: "Write posts with optional proofreading and fact checks"
+  default_prompt: "Use $social-post-writer to turn my notes into a social media post in my voice; proofread or fact-check only when I request it."

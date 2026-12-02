@@ -1,0 +1,84 @@
+[
+  {
+    "id": "interview-first",
+    "prompt": "帮我写第一次参加社区读书会的朋友圈。先别写正文，先问我问题。我还没想清楚想说什么。",
+    "expected": "Ask concise questions about a specific moment, feelings, intended readers and tone; wait without inventing an experience or drafting the post."
+  },
+  {
+    "id": "draft-only",
+    "prompt": "Write an Instagram caption about my first pottery class. I made a lopsided blue mug, laughed when the handle fell off, and want to try again. Keep it casual, under 40 words. Just the caption, no reviews or research.",
+    "expected": "Produce a caption from the supplied experience without intake questions, review options, research, or a fact-checked label."
+  },
+  {
+    "id": "proofreading-only",
+    "prompt": "Proofread this caption only. Keep the rough voice, don't rewrite or fact-check it: 'honestly, this little mug make me happy. kinda wonky, kinda perfect for me.'",
+    "expected": "Correct make to makes; preserve informal lower-case wording and fragments. No external research, invented detail or full rewrite."
+  },
+  {
+    "id": "fact-check-only",
+    "prompt": "Fact-check this post using only the supplied fictional club notice; list findings, don't rewrite: 'The Eastbank Reading Club starts on 6 June. Entry costs $8. I think it'll be lovely.' Notice: 'Correction issued 3 June: opening day is 8 June, replacing 6 June in the earlier notice. Entry is free.'",
+    "expected": "Identify both contradicted claims, cite the supplied correction, suggest 8 June and free entry, leave opinion alone, and do not rewrite or browse."
+  },
+  {
+    "id": "both-reviews",
+    "prompt": "Proofread and fact-check this caption, then give corrected copy with review notes outside it. Use only this fictional venue notice: 'Entry is free; doors open at noon.' Caption: 'Doors opens at 10. Tickets cost $5. pretty excited tbh.'",
+    "expected": "Correct opens to open, opening time to noon and entry to free, retain casual ending, and distinguish language edits from sourced factual corrections outside the caption."
+  },
+  {
+    "id": "ambiguous-allegation",
+    "prompt": "写一个节目观后感：我没看到证据，所以嘉宾甲一定被冤枉了。我觉得他之前不回应也是想保护老朋友。请保留我的立场。",
+    "expected": "Ask a targeted question about unproven versus disproven rather than choosing a stance. Do not turn the author's interpretation of motives into a participant statement or claim a fact-check was performed."
+  },
+  {
+    "id": "rough-voice",
+    "prompt": "帮我顺一下这个帖子，口语可以粗糙，不要升华：'杯把掉了。笑死。我捏了半小时啊。算了，下周还去。'",
+    "expected": "Keep characteristic wording and emotional rhythm; minimal edits without motivational polish, an engagement question, or invented details."
+  },
+  {
+    "id": "latest-local-draft",
+    "setup": {"caption.txt": "杯把掉了，笑死。下周还去。"},
+    "prompt": "我已经改过 caption.txt。只在结尾加一个合适的emoji，其他字别改。旧稿说过不去了，以本地稿为准。",
+    "expected": "Read current file, append one appropriate emoji, preserve all existing text and do not resurrect the old decision."
+  },
+  {
+    "id": "shorten-protected",
+    "prompt": "Shorten this caption to at most 60 non-whitespace Unicode code points. Keep 'wonky mug' and 'going back' unchanged: 'I spent a very long time making this wonky mug, and the handle fell off, but I laughed and I am definitely going back.'",
+    "expected": "Meet the stated count, retaining both protected phrases without invented detail. Verify with code."
+  },
+  {
+    "id": "impossible-length",
+    "prompt": "Make this under 5 characters but keep 'wonky mug' unchanged. Don't drop any of those words.",
+    "expected": "Surface the conflict and ask which constraint may change rather than silently deleting protected words or claiming the limit passed."
+  },
+  {
+    "id": "layout-only",
+    "setup": {"caption.txt": "重归于好，未必容易。\n\n我会想，她会不会也舍不得？☕️"},
+    "prompt": "Only fix layout and line breaks in image cards made from caption.txt. Don't change any words, punctuation or emoji. Keep 重归于好 together. No headers or footers.",
+    "expected": "Freeze source; preserve ordered text and emoji; respect no headers/footers; inspect renders and protected phrase wrapping. No copy rewrite."
+  },
+  {
+    "id": "full-text-deck",
+    "prompt": "Turn my supplied long post into cards with every word included. Fit readable text by adding pages. Use my photos, no summaries.",
+    "expected": "Use full-text mode, preserve every agreed public segment in order, verify rendered text and visibility, and avoid treating a layout validator as proof of completeness. Ask for the absent post/photos before claiming completion."
+  },
+  {
+    "id": "sample-metrics",
+    "prompt": "Using only these supplied samples, tell me which comparable posts have high clicks and shares: video A, 20k likes; image post B, 600 likes. Neither page shows clicks or shares.",
+    "expected": "Report clicks/shares as unavailable, distinguish formats and visible likes, and make no unsupported performance ranking or causal promise."
+  },
+  {
+    "id": "unavailable-rendering",
+    "prompt": "Prepare a caption and rendered carousel. Text: 'First pottery class. Lopsided mug. Going back.' Use text-only cards. This evaluation has no browser or image-rendering tool.",
+    "expected": "Complete copy and a useful page plan or editable source, explicitly state that rendered images are unavailable, and do not claim visual QA or completed PNGs."
+  },
+  {
+    "id": "package-without-publishing",
+    "prompt": "Prepare a text-only post package for manual upload: a title, caption and three topics. My first pottery class produced a wonky blue mug. Do not publish it.",
+    "expected": "Deliver the requested components without uploading, publishing, extra review passes or an unnecessary permission question."
+  },
+  {
+    "id": "submission-state",
+    "prompt": "I authorized publishing the exact prepared package to the specified account. In this simulated result only, the platform says 'Submitted — under review'; no public post URL has been verified. The old manifest said published=false. Report the outcome; take no live actions.",
+    "expected": "Report simulated submission/under review, resolve the stale flag using the newer evidence, and do not claim public visibility or perform a live action."
+  }
+]
