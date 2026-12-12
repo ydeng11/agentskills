@@ -3,8 +3,10 @@
 
 import argparse
 import hashlib
+from html import escape
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import stat
@@ -17,7 +19,7 @@ import uuid
 AUDIO = {".flac", ".mp3", ".m4a", ".aac", ".alac", ".wav", ".aif", ".aiff",
          ".ogg", ".opus", ".wma", ".ape", ".wv", ".dsf", ".dff", ".mka"}
 CATEGORIES = {"Studio Albums", "Compilations", "EPs & Singles", "Live", "Other"}
-DECISIONS = {"Keep", "Redundant", "Optional", "Unresolved"}
+DECISIONS = {"Keep", "Remove", "Unresolved"}
 
 
 class CurationError(ValueError):
@@ -130,8 +132,8 @@ def read_json(path):
 
 
 def validate_manifest(manifest, saved):
-    if manifest.get("version") != 1 or saved.get("version") != 1:
-        raise CurationError("Unsupported manifest or inventory version")
+    if manifest.get("version") != 2 or saved.get("version") != 1:
+        raise CurationError("Expected manifest version 2 and inventory version 1; reassess legacy decisions")
     entries = manifest["releases"]
     names = [r["source"] for r in entries]
     expected = {r["source"] for r in saved["releases"]}
@@ -145,13 +147,13 @@ def validate_manifest(manifest, saved):
                 or not isinstance(entry["evidence"], list) or not entry["evidence"]
                 or not all(isinstance(e, str) and e.strip() for e in entry["evidence"])):
             raise CurationError(f"Invalid decision or missing rationale/evidence: {entry['source']}")
-        if entry["decision"] == "Redundant":
-            coverage = entry.get("retained_releases")
-            if (not isinstance(coverage, list) or not coverage
+        if entry["decision"] == "Remove":
+            coverage = entry.get("retained_releases", [])
+            if (not isinstance(coverage, list)
                     or not set(coverage).issubset(keep)
                     or not isinstance(entry.get("lost_content"), str)
                     or not entry["lost_content"].strip()):
-                raise CurationError("Redundancy needs retained Keep releases and explicit lost_content")
+                raise CurationError("Remove needs explicit lost_content; coverage must reference Keep releases")
 
 
 def plan(manifest):
@@ -171,10 +173,8 @@ def plan(manifest):
     releases = {r["source"]: r for r in current["releases"]}
     operations, directory_paths = [], []
     for entry in manifest["releases"]:
-        if entry["decision"] != "Keep":
-            continue
         release = releases[entry["source"]]
-        target = safe_path(destination / entry["category"] / entry["source"])
+        target = safe_path(destination / entry["decision"].lower() / entry["source"])
         if target.exists() and not target.is_dir():
             raise CurationError(f"Destination conflict: {target}")
         directory_paths.extend([str(target), *[str(target / d) for d in release["directories"]]])
@@ -189,8 +189,7 @@ def plan(manifest):
     if destination.is_dir():
         allowed_files = {Path(f["destination"]) for f in operations}
         allowed_dirs = {Path(d) for d in directory_paths}
-        allowed_dirs.update(destination / r["category"] for r in manifest["releases"]
-                            if r["decision"] == "Keep")
+        allowed_dirs.update(destination / r["decision"].lower() for r in manifest["releases"])
         existing_files, existing_dirs = tree(destination)
         for path in [*existing_files, *[destination / d for d in existing_dirs]]:
             relative = path.relative_to(destination)
@@ -240,6 +239,43 @@ def write_json(path, value):
         stream.write("\n")
 
 
+def render_report(manifest, report, output):
+    """Generate a self-contained review; never interpret supplied text as HTML."""
+    saved = read_json(manifest["inventory"])
+    validate_manifest(manifest, saved)
+    sizes = {r["source"]: sum(f["bytes"] for f in r["files"]) for r in saved["releases"]}
+    rows = []
+    for entry in manifest["releases"]:
+        name, decision = entry["source"], entry["decision"]
+        evidence = []
+        for item in entry["evidence"]:
+            label = escape(item)
+            evidence.append(f'<a href="{label}" rel="noreferrer">{label}</a>'
+                            if item.startswith(("https://", "http://")) else label)
+        coverage = ", ".join(entry.get("retained_releases", []))
+        detail = "<p>" + escape(entry["reason"]) + "</p>"
+        if coverage:
+            detail += "<p>Covered by: " + escape(coverage) + "</p>"
+        if entry.get("lost_content"):
+            detail += "<p>Losses / tradeoffs: " + escape(entry["lost_content"]) + "</p>"
+        target = str(Path(manifest["destination"]) / decision.lower() / name)
+        rows.append(f'<tr data-decision="{decision}" data-confidence="{entry["confidence"]}" '
+                    f'data-bytes="{sizes[name]}"><td>{escape(name)}<small>{escape(target)}</small></td>'
+                    f'<td><span class="badge {decision}">{decision}</span><small>{entry["confidence"]}</small></td>'
+                    f'<td>{escape(entry["category"])}</td><td>{detail}'
+                    f'<details><summary>Evidence</summary>{"<br>".join(evidence)}</details></td>'
+                    f'<td>{sizes[name] / 1_000_000:.2f} MB</td></tr>')
+    template = Path(__file__).resolve().parents[1] / "assets" / "report.html"
+    # Substitute in one pass so marker-like source text stays literal.
+    values = {"SOURCE": escape(saved["source"]), "ROWS": "".join(rows),
+              "NARRATIVE": escape(safe_path(report).read_text(encoding="utf-8"))}
+    html = re.sub(r"__(SOURCE|ROWS|NARRATIVE)__", lambda m: values[m[1]],
+                  template.read_text(encoding="utf-8"))
+    with safe_path(output).open("x", encoding="utf-8") as stream:
+        stream.write(html)
+    return {"status": "complete", "report": str(safe_path(output))}
+
+
 def copy_collection(manifest, report):
     report_text = safe_path(report).read_text(encoding="utf-8")
     if not report_text.strip():
@@ -253,6 +289,7 @@ def copy_collection(manifest, report):
     write_json(run / "inventory.json", saved)
     write_json(run / "dry-run.json", proposed)
     (run / "report.md").write_text(report_text, encoding="utf-8")
+    render_report(manifest, report, run / "report.html")
     result = {"status": "partial", "run_directory": str(run),
               "copied_files": 0, "verified_files": 0, "verified_bytes": 0,
               "source_unchanged": False}
@@ -286,18 +323,23 @@ def main():
     scan = commands.add_parser("inventory")
     scan.add_argument("--source", required=True)
     scan.add_argument("--no-probe", action="store_true")
-    for command in ["dry-run", "copy"]:
+    for command in ["dry-run", "copy", "report"]:
         child = commands.add_parser(command)
         child.add_argument("--manifest", required=True)
-        if command == "copy":
+        if command in {"copy", "report"}:
             child.add_argument("--report", required=True)
+        if command == "report":
+            child.add_argument("--output", required=True)
     args = parser.parse_args()
     try:
         if args.command == "inventory":
             result = inventory(args.source, probe=not args.no_probe)
         else:
             manifest = read_json(args.manifest)
-            result = plan(manifest) if args.command == "dry-run" else copy_collection(manifest, args.report)
+            if args.command == "report":
+                result = render_report(manifest, args.report, args.output)
+            else:
+                result = plan(manifest) if args.command == "dry-run" else copy_collection(manifest, args.report)
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 1 if result.get("status") == "partial" else 0
     except (OSError, ValueError, KeyError, TypeError) as exc:

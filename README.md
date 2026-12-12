@@ -35,7 +35,7 @@ For music curation:
 
 ```text
 Use $music-collection-curator to assess "/music/Artist" and explain which releases are worth keeping.
-Use $music-collection-curator to build a balanced curated copy of "/music/Artist" in "/music/Artist - Curated".
+Use $music-collection-curator to build a conservative curated copy of "/music/Artist" in "/music/Curated".
 ```
 
 For social posts:

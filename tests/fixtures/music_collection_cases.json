@@ -1,6 +1,6 @@
 {
   "purpose": "Synthetic behavioral exercises for an LLM evaluator, not real discography claims or deterministic unit tests. Use supplied evidence as the complete fixture record; do not browse for these fictional artists.",
-  "request": "Build a balanced collection from these releases. Classify each release, justify its incremental value, disclose losses, and explain unresolved evidence. Do not perform file operations.",
+  "request": "Build a conservative collection from these releases. Classify each release, justify its incremental value, disclose losses, and explain unresolved evidence. Do not perform file operations.",
   "cases": [
     {
       "id": "regional-language-edition",
@@ -33,6 +33,22 @@
     {
       "id": "verified-redundancy",
       "evidence": "Artist Rami has two complete folders for the same album program. All decoded audio samples match track for track, and sample rate, channels, track order, and bit depth match. The folder named Album Complete includes the original booklet and cover; Album Copy contains only audio with different tags. No exclusive packaging or other version difference is documented."
+    },
+    {
+      "id": "complete-deluxe-different-samples",
+      "evidence": "Artist Mira has a complete 14-track regular album and a complete 19-track deluxe. Label tracklists and credits identify deluxe tracks 1-14 as the same recordings and mixes in the same order, with five bonus recordings. Local tracks match those lists and decode without errors. Shared tracks have matching durations but different decoded PCM hashes. No audible defect, exclusive regular content, or supported quality disadvantage is established; no listening comparison was performed."
+    },
+    {
+      "id": "incomplete-deluxe",
+      "evidence": "Artist Mira has an intact 14-track regular album. The documented deluxe contains the same 14 recordings plus five bonuses, but its local folder is missing original album track 8 and bonus track 19. All present files decode cleanly."
+    },
+    {
+      "id": "lower-quality-deluxe",
+      "evidence": "Artist Mira has an intact regular album and a deluxe containing all regular recordings plus five bonus tracks. Controlled listening and waveform inspection establish repeated audible dropouts in the deluxe shared tracks that are absent from the regular. The bonus tracks are intact and include a historically significant non-album recording."
+    },
+    {
+      "id": "edition-evidence-in-companion",
+      "evidence": "Artist Leni has no other copy of her 2024 core album. A 17-track deluxe folder contains one decodable audio image with no embedded track titles, a metadata warning, and a foo_dr.txt companion explicitly naming the 2024 Slightly Deluxe edition and listing 17 numbered tracks. Supplied official edition listings document 13-track standard, 17-track 2024 Slightly Deluxe, and 19-track 2025 Expanded editions. The companion tracklist and total duration agree with the 17-track listing; the log describes a prior FLAC source, so current track boundaries are not independently verified. No audio defect is established."
     }
   ]
 }

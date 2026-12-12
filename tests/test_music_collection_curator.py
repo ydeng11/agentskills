@@ -36,9 +36,9 @@ class CuratorTests(unittest.TestCase):
         self.inventory = self.curate.inventory(self.source, probe=False)
         self.inventory_path = self.root / "inventory.json"
         self.inventory_path.write_text(json.dumps(self.inventory))
-        self.destination = self.root / "坂本 Artist - Curated"
+        self.destination = self.root / "Curated"
         self.manifest = {
-            "version": 1,
+            "version": 2,
             "inventory": str(self.inventory_path),
             "destination": str(self.destination),
             "releases": [{
@@ -67,7 +67,7 @@ class CuratorTests(unittest.TestCase):
         before = self.curate.inventory(self.source, probe=False)
         result = self.curate.copy_collection(self.manifest, self.report)
         self.assertEqual(result["status"], "complete")
-        target = self.destination / "Studio Albums" / self.release.name
+        target = self.destination / "keep" / self.release.name
         self.assertEqual((target / "booklet.pdf").read_bytes(), b"booklet")
         self.assertTrue((target / "Disc 2").is_dir())
         self.assertFalse((self.destination / "advertisement.url").exists())
@@ -78,7 +78,7 @@ class CuratorTests(unittest.TestCase):
         self.assertTrue(Path(again["run_directory"], "verification.json").is_file())
 
     def test_collision_never_overwrites_existing_content(self):
-        target = self.destination / "Studio Albums" / self.release.name
+        target = self.destination / "keep" / self.release.name
         target.mkdir(parents=True)
         (target / "booklet.pdf").write_bytes(b"personal document")
         with self.assertRaisesRegex(self.curate.CurationError, "conflict"):
@@ -86,7 +86,7 @@ class CuratorTests(unittest.TestCase):
         self.assertEqual((target / "booklet.pdf").read_bytes(), b"personal document")
 
     def test_unknown_destination_files_are_not_silently_accepted(self):
-        target = self.destination / "Studio Albums" / self.release.name
+        target = self.destination / "keep" / self.release.name
         target.mkdir(parents=True)
         (target / "extra.flac").write_bytes(b"other edition")
         with self.assertRaisesRegex(self.curate.CurationError, "conflict"):
@@ -100,7 +100,7 @@ class CuratorTests(unittest.TestCase):
             self.curate.plan(self.manifest)
 
     def test_directory_collision_is_found_before_any_copy(self):
-        target = self.destination / "Studio Albums" / self.release.name
+        target = self.destination / "keep" / self.release.name
         target.mkdir(parents=True)
         (target / "Disc 2").write_bytes(b"not a directory")
         with self.assertRaisesRegex(self.curate.CurationError, "conflict"):
@@ -180,16 +180,50 @@ class CuratorTests(unittest.TestCase):
 
     def test_redundancy_requires_retained_coverage_and_loss_disclosure(self):
         entry = self.manifest["releases"][0]
-        entry["decision"] = "Redundant"
+        entry["decision"] = "Remove"
         with self.assertRaises(self.curate.CurationError):
             self.curate.plan(self.manifest)
         entry.update(retained_releases=[entry["source"]], lost_content="None")
         with self.assertRaises(self.curate.CurationError):
             self.curate.plan(self.manifest)
 
-    def test_optional_release_is_not_copied(self):
-        self.manifest["releases"][0]["decision"] = "Optional"
-        self.assertEqual(self.curate.plan(self.manifest)["bytes_to_copy"], 0)
+    def test_all_decisions_are_copied_without_deleting_originals(self):
+        for decision in ["Keep", "Remove", "Unresolved"]:
+            with self.subTest(decision=decision):
+                self.manifest["destination"] = str(self.root / decision / "Curated")
+                entry = self.manifest["releases"][0]
+                entry.update(decision=decision, lost_content="No unique material worth retaining")
+                result = self.curate.copy_collection(self.manifest, self.report)
+                self.assertEqual(result["status"], "complete")
+                target = Path(self.manifest["destination"]) / decision.lower() / self.release.name
+                self.assertEqual((target / "booklet.pdf").read_bytes(), b"booklet")
+                self.assertTrue(self.release.exists())
+                self.assertTrue(Path(result["run_directory"], "report.html").is_file())
+
+    def test_legacy_decisions_and_manifest_are_rejected(self):
+        for decision in ["Optional", "Redundant"]:
+            self.manifest["releases"][0]["decision"] = decision
+            with self.assertRaises(self.curate.CurationError):
+                self.curate.plan(self.manifest)
+        self.manifest["releases"][0]["decision"] = "Keep"
+        self.manifest["version"] = 1
+        with self.assertRaises(self.curate.CurationError):
+            self.curate.plan(self.manifest)
+
+    def test_html_report_escapes_untrusted_content_and_includes_review_evidence(self):
+        entry = self.manifest["releases"][0]
+        entry["reason"] = '<script>alert("bad")</script>'
+        entry["evidence"] = ["javascript:alert(1)", "https://example.com/credits"]
+        output = self.root / "review.html"
+        self.curate.render_report(self.manifest, self.report, output)
+        html = output.read_text()
+        self.assertNotIn(entry["reason"], html)
+        self.assertIn("&lt;script&gt;", html)
+        self.assertNotIn('href="javascript:', html)
+        self.assertIn('href="https://example.com/credits"', html)
+        self.assertIn(self.release.name, html)
+        self.assertIn("Evidence-backed collection assessment", html)
+        self.assertFalse(self.destination.exists())
 
     def test_interruption_is_reported_and_partial_file_is_removed(self):
         def interrupt(source, target):
@@ -231,7 +265,7 @@ curate.copy_collection(json.loads(Path(sys.argv[2]).read_text()), Path(sys.argv[
         result = subprocess.run([sys.executable, "-c", child, str(SCRIPT),
                                  str(manifest_path), str(self.report)], timeout=20)
         self.assertEqual(result.returncode, 15)
-        target = self.destination / "Studio Albums" / self.release.name
+        target = self.destination / "keep" / self.release.name
         self.assertEqual(list(target.rglob("*.flac")), [])
         resumed = self.curate.copy_collection(self.manifest, self.report)
         self.assertEqual(resumed["status"], "complete")
@@ -239,7 +273,7 @@ curate.copy_collection(json.loads(Path(sys.argv[2]).read_text()), Path(sys.argv[
         self.assertEqual(resumed["verified_files"], 2)
 
     def test_file_appearing_during_copy_is_never_overwritten_or_removed(self):
-        target = self.destination / "Studio Albums" / self.release.name / "Disc 1" / "曲.flac"
+        target = self.destination / "keep" / self.release.name / "Disc 1" / "曲.flac"
         real_copy = self.curate.shutil.copyfileobj
 
         def competing_file(source, output):
@@ -300,15 +334,17 @@ curate.copy_collection(json.loads(Path(sys.argv[2]).read_text()), Path(sys.argv[
         self.assertEqual(json.loads(inventory_run.stdout)["source"], str(self.source))
         manifest_path = self.root / "selection.json"
         manifest_path.write_text(json.dumps(self.manifest))
-        for operation in ["dry-run", "copy"]:
+        for operation in ["report", "dry-run", "copy"]:
             command = [sys.executable, str(SCRIPT), operation,
                        "--manifest", str(manifest_path)]
-            if operation == "copy":
+            if operation in {"copy", "report"}:
                 command += ["--report", str(self.report)]
+            if operation == "report":
+                command += ["--output", str(self.root / "cli-report.html")]
             result = subprocess.run(command, capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(json.loads(result.stdout)["status"],
-                             "complete" if operation == "copy" else "ready")
+                             "ready" if operation == "dry-run" else "complete")
 
 
 if __name__ == "__main__":
