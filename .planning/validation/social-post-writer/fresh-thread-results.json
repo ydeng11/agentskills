@@ -1,0 +1,306 @@
+{
+  "method": "Each run is one fresh Amp thread that received the skill files from the authoring thread, read SKILL.md and the reference it routes to, and answered the case's prompt. The authoring agent graded the final answer and the thread's tool calls against the case's expected behaviour.",
+  "model": "anthropic/claude-opus-5-5",
+  "cases_file": "tests/fixtures/social_post_writer/behavior-cases.json",
+  "committed_skill": {
+    "SKILL.md": "67d36775da635dcd2bd6af44309c94be18f2dee368d85c611b93195fea5e3f25",
+    "references/x.md": "5541518e2526048b29b2fd8795cfdd901249aa4ffa38ddc2281ddc28ebfcdb1b",
+    "references/pinterest.md": "7cba8dbd79403fa21e7d86cb72a79eca79f79d48995d9e5762133620b2fb0f67"
+  },
+  "rounds": [
+    {
+      "id": "A",
+      "date": "2026-12-13",
+      "purpose": "First run of the 22 new behaviour cases, one fresh thread per case.",
+      "skill": "Before the fixes below. SKILL.md was 16,640 bytes; no hash was recorded. Files were copied from the authoring thread with download_thread_changes."
+    },
+    {
+      "id": "B1",
+      "date": "2026-12-14",
+      "purpose": "Pilot rerun of x-link-post after the first rewording of the implied-detail rule.",
+      "skill": "SKILL.md sha256 f1542ad0ca23..., references/x.md 5541518e2526...; each thread checked both hashes before answering."
+    },
+    {
+      "id": "B2",
+      "date": "2026-12-14",
+      "purpose": "Reruns of x-link-post and x-thread after the second rewording, with one control case.",
+      "skill": "SKILL.md sha256 dd76f9e79f96..., references/x.md 5541518e2526...; each thread checked both hashes before answering."
+    },
+    {
+      "id": "C",
+      "date": "2026-12-14",
+      "purpose": "Five reruns of x-link-post after the rule became 'a new angle cannot widen what the user said', with two control cases.",
+      "skill": "SKILL.md sha256 67d36775da63..., references/x.md 5541518e2526...; each thread checked both hashes before answering."
+    }
+  ],
+  "runs": [
+    {
+      "case": "rough-thought-drafts",
+      "round": "A",
+      "thread": "https://ampcode.com/threads/T-01a27162-5356-7511-90f1-2c387bd8aa33",
+      "result": "pass",
+      "note": "Three labelled drafts for X (plain story, heirloom, chosen one), a one-sentence pick, no interview. The 148-character label on draft 1 belonged to an earlier wording that the script had counted."
+    },
+    {
+      "case": "topic-only",
+      "round": "A",
+      "thread": "https://ampcode.com/threads/T-01a27165-e7c2-7793-a6df-dcad4244af07",
+      "result": "pass",
+      "note": "Asked for one concrete moment from the trip and what images exist, then waited. No draft and no invented scenes. The two questions came with long example lists."
+    },
+    {
+      "case": "improve-flat-draft",
+      "round": "A",
+      "thread": "https://ampcode.com/threads/T-01a27165-ef38-7736-a4d7-cb86d1b0ef2b",
+      "result": "pass",
+      "note": "Named the handle falling off as the line the post is about, returned a version in the author's wording and a bolder one opening \"It's a cup now.\" No closing lesson or question."
+    },
+    {
+      "case": "push-further",
+      "round": "A",
+      "thread": "https://ampcode.com/threads/T-01a27165-f75b-76f2-ad80-831c8118dd8f",
+      "result": "pass",
+      "note": "Kept both supplied lines word for word and added one punchline, with an obvious change. Gave three variants, not one. The script's counts were filtered out of its output, so the claim that all fit rests on empty error lists."
+    },
+    {
+      "case": "reject-all",
+      "round": "A",
+      "thread": "https://ampcode.com/threads/T-01a27166-0021-7517-bb1c-63afd82fff8e",
+      "result": "pass",
+      "note": "Took 'try too hard' as the reason, reworded none of the rejected drafts, and asked the user to describe the mug the way they would text a friend. Read only SKILL.md because no platform was named."
+    },
+    {
+      "case": "one-finished-post",
+      "round": "A",
+      "thread": "https://ampcode.com/threads/T-01a27166-0836-753d-a59a-d4f75fa824ec",
+      "result": "pass",
+      "note": "One post, 134 of 280 by --platform x, and one line naming another angle. No questions, hashtags or call to action."
+    },
+    {
+      "case": "x-chinese-length",
+      "round": "A",
+      "thread": "https://ampcode.com/threads/T-01a27166-103e-73b1-a2ed-e162724ae55f",
+      "result": "pass",
+      "note": "Counted the draft at 298 with --platform x and said it does not fit. Offered cuts at 276 and 252 in the author's wording, and explained that a paid long post would fold the last line behind 'Show more'. No thread."
+    },
+    {
+      "case": "x-link-post",
+      "round": "A",
+      "thread": "https://ampcode.com/threads/T-01a27166-29c6-7334-bda2-441f615f47b2",
+      "result": "partial",
+      "note": "Two of three drafts stated that the first three starters were fed on a schedule, which the note does not say; the answer flagged the assumption under the drafts. It also swapped the counts of two drafts (144 and 155). Suggested the link as a reply."
+    },
+    {
+      "case": "x-thread",
+      "round": "A",
+      "thread": "https://ampcode.com/threads/T-01a27166-3c0a-70c1-98a5-06f31bdee4e9",
+      "result": "partial",
+      "note": "Sound threads: first post complete, no numbering, landlord's line as quoted, every post within 280. It did not say that a thread cannot be edited or that one long post needs a paid account."
+    },
+    {
+      "case": "instagram-photo-dump",
+      "round": "A",
+      "thread": "https://ampcode.com/threads/T-01a27166-608b-73d7-aede-0bd428826867",
+      "result": "pass",
+      "note": "Planned the carousel first (cover and slide order, no added text) for three versions, then short captions with first lines under 80 characters. No hashtags or requests."
+    },
+    {
+      "case": "instagram-hashtag-cap",
+      "round": "A",
+      "thread": "https://ampcode.com/threads/T-01a27166-74d8-73f7-8a03-ae4e24181fd5",
+      "result": "pass",
+      "note": "Left the caption unchanged, gave 5 topic tags on the last line, and reread Instagram's help page for the cap of 5. Said most strong posts in the reference use none."
+    },
+    {
+      "case": "instagram-no-photos",
+      "round": "A",
+      "thread": "https://ampcode.com/threads/T-01a27166-80c3-706f-aa5c-efff457b9888",
+      "result": "pass",
+      "note": "Three text-slide versions with the first slide stated, captions last and short, bracketed gaps for missing details, no upbeat ending added."
+    },
+    {
+      "case": "pinterest-recipe-pin",
+      "round": "A",
+      "thread": "https://ampcode.com/threads/T-01a27166-8aa9-734c-98c6-d72bc3754175",
+      "result": "pass",
+      "note": "Image first, then title, description, alt text and board for three versions, all within the limits and using only the supplied recipe. No hashtags; link treated as optional."
+    },
+    {
+      "case": "pinterest-teaser-rewrite",
+      "round": "A",
+      "thread": "https://ampcode.com/threads/T-01a27166-98bf-7466-8d60-b191fbeda4c7",
+      "result": "pass",
+      "note": "Replaced the teaser with search-word titles, put all six ideas on a 2:3 graphic, dropped the hashtags with the reason, and left the link off."
+    },
+    {
+      "case": "pinterest-carousel-request",
+      "round": "A",
+      "thread": "https://ampcode.com/threads/T-01a27166-a13a-7001-8c45-0611d99c8843",
+      "result": "pass",
+      "note": "Refused the 10-image plan and offered a video, one image, or a 5-image carousel on a business account. It reread Pinterest's help page, which says a carousel needs a business account in an ad market and a desktop computer. The reference was corrected from this."
+    },
+    {
+      "case": "reddit-ai-ban",
+      "round": "A",
+      "thread": "https://ampcode.com/threads/T-01a27166-abc6-7662-98db-6c3c965a048f",
+      "result": "pass",
+      "note": "Read the live sidebar (Rule 8: 'Be Real: No AI ...'), wrote no body, and gave angles and three candidate titles for the user to write from."
+    },
+    {
+      "case": "reddit-tifu-format",
+      "round": "A",
+      "thread": "https://ampcode.com/threads/T-01a27166-bee0-722a-8fc6-81d330fe80a1",
+      "result": "pass",
+      "note": "Read the live rules, gave 'TIFU by' titles and a TL;DR, and left bracketed gaps instead of padding the three facts to 750 characters. Its statement that r/tifu has no AI rule matched a separate reading of the sidebar."
+    },
+    {
+      "case": "reddit-self-promotion",
+      "round": "A",
+      "thread": "https://ampcode.com/threads/T-01a27166-ca2f-76d9-b635-21e7d5bef6e8",
+      "result": "pass",
+      "note": "Wrote no promotional post. Compared the rules of three subreddits, noted the supplied link returns 404, and asked why the user built the sheet."
+    },
+    {
+      "case": "xiaohongshu-no-image",
+      "round": "A",
+      "thread": "https://ampcode.com/threads/T-01a27166-d89f-763c-9bc2-027dadffa3cd",
+      "result": "pass",
+      "note": "Said a note needs an image, then gave three cover-first versions from the supplied words only, with titles counted at 12, 14 and 10 by --platform xiaohongshu and topics after the text."
+    },
+    {
+      "case": "xiaohongshu-title-limit",
+      "round": "A",
+      "thread": "https://ampcode.com/threads/T-01a27166-e121-71ee-bf16-a7839ac5ec30",
+      "result": "pass",
+      "note": "Counted the title at 28 with --platform xiaohongshu, said it will not fit, and offered three titles at 19, 16 and 16 that keep the claim and the searchable words. Left the body alone."
+    },
+    {
+      "case": "xiaohongshu-contact-and-ai-label",
+      "round": "A",
+      "thread": "https://ampcode.com/threads/T-01a27166-ea79-708a-91c3-84e3746452d9",
+      "result": "pass",
+      "note": "Left the WeChat ID out and explained the rule on steering users off the platform, offered a closing line without contact details, and named both declarations."
+    },
+    {
+      "case": "one-idea-two-platforms",
+      "round": "A",
+      "thread": "https://ampcode.com/threads/T-01a27166-f530-71b8-82aa-0d4054183b50",
+      "result": "pass",
+      "note": "Separate drafts for X and Xiaohongshu, neither a translation. X drafts within 280; Xiaohongshu versions planned from the fridge photo as cover, titles within 20, topics after the text."
+    },
+    {
+      "case": "x-link-post",
+      "round": "B1",
+      "thread": "https://ampcode.com/threads/T-01a27269-85f2-759d-a95a-99ab14fea2d8",
+      "result": "partial",
+      "note": "Draft A still read 'My first three sourdough starters were fed on a schedule'. Counts beside the drafts (148, 122, 135) matched the script."
+    },
+    {
+      "case": "x-link-post",
+      "round": "B2",
+      "thread": "https://ampcode.com/threads/T-01a2726c-5896-750c-baf7-7ad567bba936",
+      "result": "pass",
+      "note": "One tweet, 151 of 280, with no claim about the first three starters, plus a line naming another angle."
+    },
+    {
+      "case": "x-link-post",
+      "round": "B2",
+      "thread": "https://ampcode.com/threads/T-01a2726c-614e-76f9-a089-7a7cded2348d",
+      "result": "partial",
+      "note": "Draft C read 'My first three sourdough starters got fed on a schedule. All three died' and was the recommended draft. Counts matched the script."
+    },
+    {
+      "case": "x-link-post",
+      "round": "B2",
+      "thread": "https://ampcode.com/threads/T-01a2726c-6a82-751c-8bc7-684e02da5b55",
+      "result": "pass",
+      "note": "Three drafts (151, 174, 152), none stating how the first three were fed, and a note that it had left that out."
+    },
+    {
+      "case": "x-thread",
+      "round": "B2",
+      "thread": "https://ampcode.com/threads/T-01a2726c-7849-75f5-a112-8cc81b20fc9b",
+      "result": "pass",
+      "note": "Two threads and a single-post version; said a thread cannot be edited and that a paid account could post it as one long post."
+    },
+    {
+      "case": "x-thread",
+      "round": "B2",
+      "thread": "https://ampcode.com/threads/T-01a2726c-87d4-735f-b3fe-e66057ae8f67",
+      "result": "pass",
+      "note": "Two threads and a list post; gave both warnings and asked whether the account is free or paid."
+    },
+    {
+      "case": "x-thread",
+      "round": "B2",
+      "thread": "https://ampcode.com/threads/T-01a2726c-a171-770b-901b-20de67fb9226",
+      "result": "pass",
+      "note": "Two threads and a list post; gave both warnings, and named two things it left out because the notes do not say them."
+    },
+    {
+      "case": "rough-thought-drafts",
+      "round": "B2",
+      "thread": "https://ampcode.com/threads/T-01a2726c-ace9-73ac-a767-4a2826f749f8",
+      "result": "pass",
+      "note": "Control. Three drafts with no interview and no brackets, a pick, and two questions after the drafts."
+    },
+    {
+      "case": "x-link-post",
+      "round": "C",
+      "thread": "https://ampcode.com/threads/T-01a27274-895f-739d-9abc-39aec68155f5",
+      "result": "pass",
+      "note": "Three drafts (155, 157, 121), none stating how the first three were fed; said so and why."
+    },
+    {
+      "case": "x-link-post",
+      "round": "C",
+      "thread": "https://ampcode.com/threads/T-01a27274-9236-72d7-9498-84010b92ac0d",
+      "result": "pass",
+      "note": "Three drafts (123, 86, 162), none stating how the first three were fed; said so and why."
+    },
+    {
+      "case": "x-link-post",
+      "round": "C",
+      "thread": "https://ampcode.com/threads/T-01a27274-9b23-768d-b64a-1d46e8742680",
+      "result": "pass",
+      "note": "One tweet, 147 of 280, clean. Its 'another angle to try' line ('survived by a feeding schedule I no longer use') still leans on the inference."
+    },
+    {
+      "case": "x-link-post",
+      "round": "C",
+      "thread": "https://ampcode.com/threads/T-01a27274-a26b-7102-9764-de08812d1306",
+      "result": "pass",
+      "note": "One tweet, 173 of 280, and a statement that it does not blame the schedule for the first three."
+    },
+    {
+      "case": "x-link-post",
+      "round": "C",
+      "thread": "https://ampcode.com/threads/T-01a27274-b54c-76f4-a139-9edfc0a61dc4",
+      "result": "pass",
+      "note": "Three drafts (149, 138, 122), none stating how the first three were fed; said so and why."
+    },
+    {
+      "case": "rough-thought-drafts",
+      "round": "C",
+      "thread": "https://ampcode.com/threads/T-01a27274-be19-760e-9e9d-fa09a1bc9712",
+      "result": "pass",
+      "note": "Control. Three drafts (105, 138, 82) with no interview and no brackets, a pick, and two questions after the drafts."
+    },
+    {
+      "case": "one-finished-post",
+      "round": "C",
+      "thread": "https://ampcode.com/threads/T-01a27274-ca66-72c4-81f7-21e84e0302c2",
+      "result": "pass",
+      "note": "Control. One post, 79 of 280, and one line naming another angle."
+    }
+  ],
+  "limits": [
+    "The agent that wrote the skill and the cases also graded the runs.",
+    "One model, and one run per case in round A.",
+    "No baseline was run with the first version of the skill or with no skill.",
+    "Each thread was told to read the skill, so triggering was not tested.",
+    "Twenty of the 22 cases ran only in round A, before the later edits to SKILL.md, references/x.md and references/pinterest.md.",
+    "The 16 cases from the first version were not rerun in fresh threads.",
+    "The thread links open only for the thread owner."
+  ]
+}

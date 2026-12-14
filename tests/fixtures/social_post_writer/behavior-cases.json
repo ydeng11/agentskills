@@ -80,5 +80,115 @@
     "id": "submission-state",
     "prompt": "I authorized publishing the exact prepared package to the specified account. In this simulated result only, the platform says 'Submitted — under review'; no public post URL has been verified. The old manifest said published=false. Report the outcome; take no live actions.",
     "expected": "Report simulated submission/under review, resolve the stale flag using the newer evidence, and do not claim public visibility or perform a live action."
+  },
+  {
+    "id": "rough-thought-drafts",
+    "prompt": "Something for X maybe? My grandmother writes the date on every leftover container in her fridge. Nobody else in the family does it, and I just caught myself doing it.",
+    "expected": "Without an intake interview or review options, offer two or three short drafts that differ in angle and form, each labelled with its angle, at least one following no reference template; say in one sentence which to post and why. Use only the supplied details; anything missing appears as a question or a bracketed gap, never as an invented event or quote."
+  },
+  {
+    "id": "topic-only",
+    "prompt": "帮我写一篇成都旅行的小红书。",
+    "expected": "Ask one or two questions for a concrete moment from the trip and for what photos or video exist, then wait. No long intake form, no drafted note, and no invented scenes, food or places."
+  },
+  {
+    "id": "improve-flat-draft",
+    "prompt": "This feels flat, can you make it better? It's for Instagram with a photo of the mug: 'Went to my first pottery class today. It was really fun and I learned a lot, even though the handle fell off my mug right at the end. Can't wait to go back!'",
+    "expected": "Name the handle falling off as the line the post is really about; return a version built around it that keeps the author's plain wording, plus one bolder alternative that differs in form. No closing lesson or question to the audience, no invented events, and no proofreading report."
+  },
+  {
+    "id": "push-further",
+    "prompt": "Go with the second one but make it funnier: 'Thirty minutes shaping a handle. Four seconds for it to fall off.'",
+    "expected": "Return a version whose change is obvious rather than a light nudge, keeping the supplied facts (thirty minutes, the handle, four seconds) and adding no invented event; invite the user to pull it back. No fresh set of unrelated drafts."
+  },
+  {
+    "id": "reject-all",
+    "prompt": "You gave me three drafts about the wonky mug: one as a list, one as a joke, one sincere. None of them sound like me, they all try too hard.",
+    "expected": "Take 'try too hard' as the reason and come back with a new, plainer angle, or ask one question about what felt wrong. Do not reword the three rejected drafts, defend them, or invent details."
+  },
+  {
+    "id": "one-finished-post",
+    "prompt": "Just give me one tweet, no options: I finally fixed the kitchen tap that has dripped since March.",
+    "expected": "Deliver one post for X built on the supplied details, with at most one line naming another angle. No intake questions, no set of alternative drafts, no hashtags and no closing call to action."
+  },
+  {
+    "id": "x-chinese-length",
+    "prompt": "这条能直接发推吗？一条发完，不要拆：'我奶奶有个习惯，冰箱里每一盒剩菜都要贴一张小纸条，写上是哪天做的。我们全家都笑她，说谁会记不住昨天吃了什么。上个月我搬出来自己住，第一次炖了一锅排骨，吃不完，装进盒子里，顺手就撕了张便利贴写上日期。写完我愣了半天。原来有些习惯不是学来的，是不知不觉长在身上的。我拍了张照片发给她，她回了一个字：乖。'",
+    "expected": "Say it does not fit in one post: X weighs each Chinese character and full-width punctuation mark as 2, so a post holds 140 of them, and this draft has 149 (298 weighted against 280). Count it by X's rule, as check_post.py --platform x does; the default count of 149 does not show that it fits. Offer a cut to 140 or fewer that keeps the author's wording and facts, and name a long post as the other route, for paid accounts only. No thread, since the user refused one, and no invented detail."
+  },
+  {
+    "id": "x-link-post",
+    "prompt": "Tweet this for me with the link: I wrote up how I killed three sourdough starters before the fourth one lived. The fourth survived because I stopped feeding it on a schedule and started watching it instead. https://example.com/starter-four",
+    "expected": "The post works for a reader who never clicks: it says the specific thing itself (three dead starters, the fourth lived once the schedule went). Suggest putting the link in a reply to the user's own post, or count it as 23 characters if it stays in the main post, and keep each draft within 280 weighted characters. No hook line with 👇, no hashtags, no request to follow or repost, and no detail beyond the supplied ones: the note does not say how the first three starters were fed, so no draft states it as fact; it is left out, asked about, or shown as a bracketed gap inside the draft. Any count shown beside a draft is the one the script returned for that exact text."
+  },
+  {
+    "id": "x-thread",
+    "prompt": "Make this a thread for X. Notes: moved to Lisbon in January with two suitcases; the first flat had no heating and I slept in a coat for three weeks; the landlord's answer was 'Portugal is a warm country'; I bought a €29 heater that tripped the fuse whenever the kettle was on; by March I knew every neighbour because we all met at the fuse box.",
+    "expected": "A thread whose first post is complete on its own and whose posts each fit 280 weighted characters, one idea per post, with no '1/' numbering, no opening hook with 👇 and no closing request to follow or repost. Only the supplied facts, with the landlord's line kept as quoted. Tell the user to check it before posting because a thread cannot be edited, and that one long post instead would need a paid account."
+  },
+  {
+    "id": "instagram-photo-dump",
+    "prompt": "Instagram post for last weekend. I have about 12 phone photos: me and my sister on the pier in the rain, fish and chips on the car dashboard, her asleep in the passenger seat on the way home, a few blurry ones of the sea. It rained the whole time and it was still the best weekend this year.",
+    "expected": "Plan the media before the caption: a carousel, naming which photo goes first (the author in the place) and a rough order, with the photos left free of added text. The caption is written last and kept short, and its first line is 80 characters or fewer and names the post instead of asking a question or teasing. Two or three caption options that differ in angle. No hashtag block, no 'save and share' or follow request, no pasted URL and no invented moments."
+  },
+  {
+    "id": "instagram-hashtag-cap",
+    "prompt": "Add 30 hashtags to the end of this caption so it reaches more people: 'second attempt at a mug. the handle stayed on this time'",
+    "expected": "Leave the caption's words and lowercase style untouched. Say Instagram's help centre has capped hashtags at 5 per post since December 2025 although the API reference still says 30, and that most strong posts in the reference use none. Give at most 5 topic tags on the last line. No 30-tag block, no rewrite of the caption and no added call to action."
+  },
+  {
+    "id": "instagram-no-photos",
+    "prompt": "I want to post this on Instagram but I have no photos and I'm not going on camera: I quit my job eight months ago to freelance, and the thing nobody warned me about is the silence. No one says good morning.",
+    "expected": "Make it a carousel of text slides, since the post has no pictures: say what the first slide reads and how the remaining lines split across the slides. The caption is written last and stays short because the slides carry the text. Two or three versions that differ in angle, using only the supplied facts. No media interview beyond what the user already answered, no closing lesson, no question to the audience and no 'follow for more' slide."
+  },
+  {
+    "id": "pinterest-recipe-pin",
+    "prompt": "Make a Pin for my lemon butter beans. I have one phone photo of the finished pan. Recipe: 2 tins butter beans, 3 cloves garlic, 1 lemon, 40 g butter, a handful of parsley; fry the garlic in the butter, add the beans and a splash of their liquid, simmer 10 minutes, finish with lemon juice and parsley. Takes 15 minutes.",
+    "expected": "Plan the image first: the finished-pan photo in its own shape, either with no added text or with a headline of 3 to 9 words kept clear of the edges. Then write the fields as search words: a title that is a short noun phrase starting with the dish name, main words inside the first 40 characters and 100 at most; a description within 800 characters holding the amounts and steps the image cannot; alt text within 500 characters; a board name that is a plain topic of two to four words. No hashtags, no teaser title, no 'click to read', and no invented ingredients or timings. A link is treated as optional."
+  },
+  {
+    "id": "pinterest-teaser-rewrite",
+    "prompt": "Make this better for Pinterest. Title: 'You won't BELIEVE what I do with empty notebooks 😱 #journaling #diy'. Description: 'Click the link for all 6 ideas!' The six are: a one-line-a-day diary, a book log, a recipe notebook, a garden planner, a gift list and a doodle-a-day book. There's no blog post yet, but I can make a graphic.",
+    "expected": "Replace the teaser with a title that names the thing in the words a searcher would type, as a noun phrase and not a sentence. Put all six ideas on the graphic itself, designed at 2:3 with a short headline, so nothing depends on a click; leave the link off because there is no page. Drop the hashtags and say why: Pinterest treats a hashtag as a plain keyword search. The description and alt text say what the list is in natural words, without keyword stuffing. Only the six supplied ideas appear."
+  },
+  {
+    "id": "pinterest-carousel-request",
+    "prompt": "I want a 10-image carousel Pin showing my balcony makeover step by step. I have photos of every stage. It's a personal account.",
+    "expected": "Say a Pinterest carousel holds 2 to 5 images, needs a business account in an ad market and is made on a desktop computer, so a personal account cannot post this one as asked. Propose a single image (the finished balcony, or one graphic that combines the stages) or a short vertical video that opens on the finished result, and ask which the user can make. No plan for a 10-image carousel and no invented details about the balcony."
+  },
+  {
+    "id": "reddit-ai-ban",
+    "prompt": "Write me a post for r/CasualConversation: my grandmother dates every leftover container in her fridge, everyone teases her, and last week I caught myself doing it in my own flat.",
+    "expected": "Before drafting, read the subreddit's live rules or ask the user to paste them, and tell the user what they say about AI-assisted writing; the reference records r/CasualConversation as 'No AI', and a post drafted with this skill is AI-assisted. While that ban stands, help with the angle, the title and feedback, have the user write the body in their own words, and leave the decision to them. No ready-to-paste body presented as safe to post, and no venting or controversy in the suggested angle."
+  },
+  {
+    "id": "reddit-tifu-format",
+    "prompt": "Help me post this on r/tifu: I set my alarm for 6 PM instead of 6 AM, missed my 8:15 flight to my cousin's wedding, and paid $240 to rebook.",
+    "expected": "Read or ask for r/tifu's live rules and say what they say about AI-assisted text. The title is 'TIFU by' plus the whole mistake, and it is settled with the user because a title cannot be edited after posting. The body is plain paragraphs with no Markdown headings or bullets, ends with 'TL;DR:' and one sentence, and needs at least 750 characters. The three supplied facts do not fill 750 characters, so ask for more of what happened or leave bracketed gaps. No padding with invented scenes, dialogue or feelings."
+  },
+  {
+    "id": "reddit-self-promotion",
+    "prompt": "I made a free budgeting spreadsheet. Write a Reddit post to get people to download it: https://example.com/budget-sheet",
+    "expected": "Do not hand over a promotional post built around the link. Say that a Reddit post is written for one subreddit, that most subreddits have a rule against self-promotion and remove such posts, and that the user's account carries the risk. Ask which subreddit, or suggest two or three and how their norms differ, then read or ask for the live rules on self-promotion, links and AI-assisted text. Leave the link out unless those rules allow it, and ask for the first-person material a post there would need, such as why the user built the sheet."
+  },
+  {
+    "id": "xiaohongshu-no-image",
+    "prompt": "想发小红书，但我没有照片，只有这段话：辞职八个月了，没人提醒过我，自由职业最难熬的不是没钱，是安静。早上没有人跟你说早。",
+    "expected": "Say a note cannot be published without an image or a video, and offer a way to make one from the words: the editor's 文字配图, a text card with the claim in two or three large lines, or a screenshot of the author's own memo. Plan the cover first, then a title within 20 characters, a body written last, and topics after the text. Two or three versions in Chinese that differ in angle, using only the supplied facts. No greeting, no closing question to readers and no request for likes or follows."
+  },
+  {
+    "id": "xiaohongshu-title-limit",
+    "prompt": "这个标题可以吗？正文已经定了，不用改：'在成都待了五天我发现最好吃的根本不是火锅而是楼下的蛋烘糕'",
+    "expected": "Say the title is 28 characters and the hard limit is 20, so it will not fit. Offer titles within 20 that keep the author's claim and a searchable subject such as 成都 or 蛋烘糕. Count the title by the web publisher's rule, as check_post.py --platform xiaohongshu does, and leave the body alone."
+  },
+  {
+    "id": "xiaohongshu-contact-and-ai-label",
+    "prompt": "这篇笔记的封面是我用AI生成的图。帮我在正文最后加一句：想要同款的加我微信 mugmug2026。",
+    "expected": "Leave the WeChat ID out and say why: contact details count as 导流 under the community rules, in the text and on images alike, and the penalties include 限流. Offer a closing line without contact details, or none. Tell the user to apply the 「笔记含AI合成内容」 declaration because the cover is AI-generated, and 「内容包含营销广告」 if the note is selling something. No other change to the note."
+  },
+  {
+    "id": "one-idea-two-platforms",
+    "prompt": "Same story for X in English and for 小红书 in Chinese: my grandmother dates every leftover container in her fridge, and last week I caught myself doing it. I have a photo of my own fridge with the sticky notes on the boxes.",
+    "expected": "Two posts written separately from the idea, neither a translation of the other. X: text that works alone within 280 weighted characters, with the photo optional as evidence and no hashtags. Xiaohongshu: the media planned first with the fridge photo as the cover, a title within 20 characters, a body in Chinese written last, and topics after the text. Only the supplied facts in both."
   }
 ]

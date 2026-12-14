@@ -86,6 +86,64 @@ class PostCheckTests(unittest.TestCase):
         result = self.run_checker({"body.txt": "字" * 1200}, ["--body-file", "body.txt"])
         self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_x_count_matches_twitter_text_conformance_vectors(self):
+        # Texts and expected weights are X's own, from twitter-text conformance/validate.yml.
+        vectors = [
+            ("Hi http://test.co", 26),
+            ("H\U0001f431\u263a\U0001f468\u200d\U0001f469\u200d\U0001f467\u200d\U0001f466", 7),
+            ("\U0001f64b\U0001f3fd\U0001f468\u200d\U0001f3a4", 4),
+            ("1\u20e3", 2),
+            ("Unicode 10.0 emoji: \U0001f92a; \U0001f9d5; \U0001f9d5\U0001f3fe; "
+             "\U0001f3f4\U000e0067\U000e0062\U000e0065\U000e006e\U000e0067\U000e007f", 34),
+            ("randomurlrandomurlrandomurlrandomurlrandomurlrandomurlrandomurls.com", 68),
+            # 282 code points; A + combining acute normalises to one character.
+            ("282 chars" + "-xxxxxxxxxx" * 24 + "-xxxxxA\u0301x", 281),
+        ]
+        for text, weighted in vectors:
+            with self.subTest(text=text):
+                self.assertEqual(self.checker.count_x_weighted(text), weighted)
+
+    def test_x_platform_fails_a_chinese_post_that_the_default_count_passes(self):
+        # X holds 140 Chinese characters, full-width punctuation included.
+        for length, code in [(140, 0), (141, 1)]:
+            with self.subTest(length=length):
+                files = {"post.txt": "字" * (length - 1) + "。\n"}
+                arguments = ["--body-file", "post.txt", "--max-body", "280"]
+                self.assertEqual(self.run_checker(files, arguments).returncode, 0)
+                result = self.run_checker(files, ["--platform", "x", *arguments])
+                self.assertEqual(result.returncode, code, result.stderr)
+                report = json.loads(result.stdout)
+                self.assertEqual(report["counts"]["body"], 2 * length)
+                self.assertIn("X weighted", report["counting_convention"])
+
+    def test_xiaohongshu_title_count_matches_the_web_publisher(self):
+        # Expected values come from running the publisher's own counting function.
+        vectors = [
+            ("J 人花 72h 总结的大连攻略已经 next level", 20),  # published title, 29 code points
+            ("\U0001f1eb\U0001f1f7巴黎一个人怎么玩｜6天5晚含地图路线版", 22),  # the flag counts 4
+            ("字" * 20, 20),
+            ("a" * 40, 20),
+            ("a" * 41, 21),
+            ("^" * 20, 20),
+        ]
+        for title, count in vectors:
+            with self.subTest(title=title):
+                self.assertEqual(self.checker.count_xiaohongshu_title(title), count)
+
+    def test_xiaohongshu_platform_changes_only_the_title_count(self):
+        for title, code in [("字" * 19 + "ab", 0), ("字" * 19 + "abc", 1)]:
+            with self.subTest(title=title):
+                result = self.run_checker(
+                    {"title.txt": title + "\n", "body.txt": "正文 a b\n"},
+                    ["--platform", "xiaohongshu", "--title-file", "title.txt", "--max-title", "20",
+                     "--body-file", "body.txt", "--max-body", "1000"],
+                )
+                self.assertEqual(result.returncode, code, result.stderr)
+                report = json.loads(result.stdout)
+                self.assertEqual(report["counts"], {"title": 20 + code, "body": 4})
+                self.assertIn("title: Xiaohongshu", report["counting_convention"])
+                self.assertIn("body: Unicode code points", report["counting_convention"])
+
     def test_coverage_command_reports_mismatch_without_echoing_private_text(self):
         result = self.run_checker(
             {"source.json": '["Public copy."]',
@@ -108,9 +166,11 @@ class PostCheckTests(unittest.TestCase):
     def test_invalid_inputs_never_report_success(self):
         files = {"empty.txt": " \n", "empty.json": "[]", "object.json": "{}",
                  "bad.json": "[", "number.json": '["Text", 3]',
-                 "blank.json": '[" "]', "valid.json": '["Text"]'}
+                 "blank.json": '[" "]', "valid.json": '["Text"]', "post.txt": "Text"}
         cases = [
             [],
+            ["--platform", "x", "--title-file", "post.txt"],
+            ["--platform", "instagram", "--body-file", "post.txt"],
             ["--max-body", "700"],
             ["--body-file", "empty.txt"],
             ["--body-file", "missing.txt"],

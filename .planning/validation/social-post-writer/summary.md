@@ -1,6 +1,59 @@
 # Social Post Writer validation
 
-## Implemented
+This file records two rounds. Round 2 covers the skill as it is now: five platform references, a drafting loop and platform counting. Round 1 is the record of the first version, kept as it was written.
+
+## Round 2: platform references, drafting loop and platform counting
+
+Checked on 2026-12-13 and 2026-12-14.
+
+### What changed since round 1
+
+- `SKILL.md` routes to a reference for each of Xiaohongshu, Instagram, Pinterest, Reddit and X. It runs a loop from a rough thought to two or three drafts that differ in angle and form, and it keeps facts as the one place to play safe.
+- Four new platform references and a rewritten Xiaohongshu one. Each gives format limits with sources, how strong posts read, templates drawn from cited posts, and the limits of its evidence. The research notes behind them are in `.planning/research/social-post-writer/`.
+- `check_post.py` takes `--platform x` for X's weighted count and `--platform xiaohongshu` for the web publisher's title count. Without `--platform` it counts as before.
+- 22 new behaviour cases, for 38 in all, and 4 new helper tests, for 15.
+
+### Automated checks
+
+- `python3 -m unittest discover -s tests`: **54 tests passed**, 15 of them for `check_post.py`.
+- The X counter matches **21 of 24** weighted-length vectors in twitter-text's `conformance/validate.yml`. The three misses are links that X recognises without `http://` or `https://`, or with a non-Latin domain; the script counts those character by character and says so in its report. Seven matching vectors are kept as a test.
+- The Xiaohongshu title counter gave the same result as the counting function in the live web publisher's code on 11 titles, run side by side. Six are kept as a test. The phone app's count is unconfirmed.
+- Every URL in the five platform references appears in the research notes. Relative links in `SKILL.md` and the references resolve. The frontmatter parses, the name matches the directory, and the description is 531 characters.
+- The reference checks and both counter comparisons used scratch scripts that are not in this repository. `quick_validate.py` was not available and was not run.
+
+### Fresh-thread behaviour runs
+
+Each run was one fresh thread on Claude Opus 5.5 that received the skill files, read `SKILL.md` and the reference it routes to, and answered one case's prompt. The authoring agent graded each final answer against the case's expected behaviour. [fresh-thread-results.json](fresh-thread-results.json) lists all 37 runs with a note on each.
+
+| Round | Skill text | Runs | Result |
+| --- | --- | --- | --- |
+| A | Before the fixes below | The 22 new cases, once each | 20 pass, 2 partial, none failed |
+| B1 | First rewording of the implied-detail rule | x-link-post, once | 0 of 1 |
+| B2 | Second rewording, and thread warnings tied to an action | x-link-post and x-thread, three times each, plus one control | x-link-post 2 of 3, x-thread 3 of 3, control passed |
+| C | The committed text | x-link-post five times, plus two controls | x-link-post 5 of 5, both controls passed |
+
+- **x-thread** was partial in round A because the answer did not say that a thread cannot be edited or that one long post needs a paid account. The X reference held the fact without an action. It now says to tell the user, and all three reruns did.
+- **x-link-post** was partial in round A because two drafts said the first three starters were fed on a schedule, which the user's note does not say. Naming "they implied it" as an excuse held in 2 of 3 reruns. The rule that a new angle can reorder, cut and reframe what the user said but cannot widen it held in 5 of 5.
+- **Counts typed beside drafts** were wrong or unverified in three round A answers. `SKILL.md` now says to show a count only when the script returned it for that exact text, and every count shown in rounds B2 and C matched the script's output.
+- **The Pinterest reference was corrected from a run.** The pinterest-carousel-request thread reread Pinterest's help page, which says a carousel needs a business account in an ad market and is made on a desktop computer. That case was not rerun after the correction.
+- Every thread read `SKILL.md`, and none read a reference for a platform outside its case. No answer invented an event or a quotation.
+- Most drafting answers followed one skeleton: three labelled drafts, a pick, then questions. The drafts differed clearly in angle and, in several cases, less in form.
+
+### Limits of round 2
+
+- The agent that wrote the skill and the cases also graded the runs.
+- One model, and one run per case in round A. Five passes in a row is a small sample.
+- No baseline was run with the first version of the skill or with no skill, so the runs do not show that the skill caused the behaviour.
+- Each thread was told to read the skill, so the runs do not test whether the skill loads unprompted.
+- Twenty of the 22 new cases ran only in round A, before the later edits to `SKILL.md`, `references/x.md` and `references/pinterest.md`.
+- The 16 cases from round 1 were not rerun in fresh threads.
+- No post was published and no image was rendered.
+
+## Round 1: first version (commit `d3842ca`)
+
+The text below is the record written for the first version. Some of its statements no longer describe the skill: there are now six references, `check_post.py` counts as a platform does when given `--platform`, and the platform references record limits that were checked against their sources on 2026-12-12. Its statement that no independent model evaluation was performed is true of round 1 only.
+
+### Implemented
 
 - `skills/social-post-writer/SKILL.md`: drafting, revision, optional standalone proofreading and fact-checking, platform adaptation, optional image packages, and explicit-request publishing guidance.
 - Two conditional references: Xiaohongshu composition/research and image-package production/checks.
@@ -8,7 +61,7 @@
 - Standard-library `check_post.py`: explicit length targets and ordered logical-text parity; no platform-specific limit assumptions, file mutations, factual judgments, or visual claims.
 - Eleven helper tests, sixteen anonymized behavioral cases, and README usage/validation instructions. The private source chat and account details are not bundled with the skill or test cases.
 
-## TDD and automated checks
+### TDD and automated checks
 
 1. Wrote behavioral cases and helper tests before production implementation. The initial targeted run failed because `check_post.py` did not exist (`setUpClass` error, zero tests executed); this is the recorded red baseline, not a passing test run.
 2. Implemented the helper; the initial ten tests passed. Added a UTF-8 error-handling test before the final repository suite.
@@ -17,7 +70,7 @@
 5. Relative reference links resolve, no scaffold TODOs remain, and `git diff --check` passes. UI metadata uses the exact skill name in the default prompt and a short description within the documented length band.
 6. SHA-256 baselines confirm all seven pre-existing modified files outside README are unchanged. README's existing music-curation edit was retained; only the new skill listing, usage examples, optional-mode explanation, and validation command were added.
 
-## Behavioral exercises
+### Behavioral exercises
 
 Before the local-main commit, the exact staged snapshot was exported to an isolated temporary checkout and its full suite passed: **48 tests, none skipped**, including all eleven new helper tests. The earlier 50-test result above included pre-existing, uncommitted music-curation changes, which are intentionally excluded from this commit.
 
@@ -29,13 +82,13 @@ See [behavior-results.json](behavior-results.json) for prompts, generated exampl
 - One layout-only case was **partially exercised for text only**: source hash unchanged and supplied text arrays matched. Those identical arrays exercise the helper wiring, not independent DOM extraction, actual image completeness, phrase wrapping, or visibility. No rendered-card pass is claimed.
 - Temporary exercises were isolated from the working tree; only the result record remains under `.planning/validation/`.
 
-## Review and simplification
+### Review and simplification
 
 Reviewed the complete new helper, tests, skill instructions, references, metadata and README changes after adding more than 50 production-code lines. Checked unused variables, duplicate patterns, unnecessary abstractions, branch complexity, Unicode/empty-input handling, and claim boundaries. Removed an unused test fixture entry. Kept one small CLI with two focused checking functions and an input reader; no new dependencies, publishing adapter, framework, or mandatory external skill.
 
 Proofreading/fact-checking remain independent opt-in modes in the entrypoint and UI prompt. Basic non-fabrication and attribution apply during ordinary drafting without implying that a fact-check was performed. The image instructions explicitly distinguish source-text parity from actual visual QA and defer to the user's full-text requirement over compression defaults.
 
-## Scope and limits
+### Scope and limits
 
 - No live social account access, publication, or upload occurred; the publishing result exercise was explicitly simulated.
 - No real image deck was rendered or visually qualified. The skill describes the workflow and tool prerequisites; actual image delivery must still undergo DOM extraction, geometry checks and visual inspection when requested.

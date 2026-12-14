@@ -1,31 +1,71 @@
 ---
 name: social-post-writer
-description: Draft, revise, shorten, or adapt social media posts in the author's voice, with optional standalone proofreading and fact-checking. Use for captions, personal reflections, Xiaohongshu/小红书 notes, and post or carousel packages; publishing requires an explicit request.
+description: Drafts, revises, shortens, or adapts social media posts for Xiaohongshu/小红书 (RedNote), Instagram, Pinterest, Reddit and X/Twitter from a rough thought, notes or a draft, offering different angles and alternative drafts to iterate on, in the author's voice and each platform's format, with optional standalone proofreading and fact-checking. Use for captions, notes, Pins, tweets, threads, Reddit posts, personal reflections, post ideas, making a draft better, and post or carousel packages; publishing requires an explicit request.
 ---
 
 # Social Post Writer
 
-Help the author express their own point of view in their chosen language and tone. Enter at the requested stage; an existing draft does not need a new interview.
+Turn the author's rough thought, notes or draft into a post that sounds like them and takes a form the platform's readers respond to. Take risks with angle, form and voice: offer the take the author did not ask for, and let a post be strange, blunt or very short when the idea calls for it. Take none with facts: everything the post says happened, was said or was felt comes from the author. Enter at the requested stage; an existing draft does not need a new interview.
 
 ## Choose the work
 
-Infer the requested work from ordinary language: interview, draft, narrow edit, shortening, proofreading, fact-checking, platform adaptation, image package, or publication. Combine only what the user requests.
+Infer the requested work from ordinary language: interview, draft, improving a draft, narrow edit, shortening, proofreading, fact-checking, platform adaptation, image package, or publication. A new post, and an open request about a draft such as “make this better” or “this feels flat”, run the loop in “From a thought to a post”, where offering angles and alternatives the user did not ask for is the work. A request that names the change, such as smoothing, shortening, proofreading, one added emoji or a layout fix, gets only that change. Add reviews, image rendering and publishing only when requested.
 
 **Proofreading and fact-checking are independent and optional.** Enable either only when requested, including “check grammar,” “核查事实,” or equivalent wording. Either can stand alone or accompany drafting. If neither is requested, write without a separate review pass or a question asking the user to choose review options. Honor the user's requested scope across revisions; do not repeatedly request permission for already agreed work.
 
-Ask only for missing information that would change the result: audience/platform, a concrete observation or experience, core point, tone, disclosure boundaries, length, or deliverables. If asked to interview first, ask and wait before drafting. If enough context exists, proceed. For a material ambiguity in the author's stance, briefly explain it and ask one targeted question rather than deciding for them.
+Ask only for missing information that would change the result: audience/platform, a concrete observation or experience, core point, tone, disclosure boundaries, length, or deliverables. If asked to interview first, ask and wait before drafting. When the material holds one concrete detail and the platform's reference asks for nothing more, draft, and put any remaining questions after the drafts, where the user can answer by reacting. For a material ambiguity in the author's stance, briefly explain it and ask one targeted question rather than deciding for them.
 
-## Preserve the author
+## Write for the platform
 
-- Carry forward the current thesis, chosen title, protected phrases/examples, length target, private material, and edit scope. Reread the latest local source before changing it; do not restore stale wording from chat.
-- Retain characteristic phrasing, slang, fragments, roughness, and emotional intensity when intentional. A request for proofreading does not imply a polished rewrite. Avoid canned hooks, compulsory questions, marketing language, forced balance, and uplifting endings unless they fit this author and request.
-- Ground the post in supplied details. Do not invent the author's experiences, quotations, events, or anyone's motives. Distinguish observed events, attributed statements, and interpretations. “I haven't seen evidence” does not mean “disproved”; “she says she moved on” does not establish her internal state.
+Read the platform's reference before asking questions or drafting. Each one gives that platform's format limits, how strong posts there use wording, structure and media, templates drawn from real posts, and what to find out from the user first.
+
+- Xiaohongshu / 小红书 / RedNote: [xiaohongshu.md](references/xiaohongshu.md)
+- Instagram: [instagram.md](references/instagram.md)
+- Pinterest: [pinterest.md](references/pinterest.md)
+- Reddit: [reddit.md](references/reddit.md)
+- X / Twitter: [x.md](references/x.md)
+
+Xiaohongshu, Instagram and Pinterest posts are their media. Plan the cover, images or video first and write the caption last. When the user asks only for the words, such as a caption for a photo they already have, write the words and skip the media questions. A Xiaohongshu note cannot be published without an image or a video. A Reddit post is written for one subreddit, so read that subreddit's live rules and tell the user what they say about AI-assisted writing and self-promotion before drafting.
+
+When one idea goes to several platforms, read each reference and write each post from the idea, because a format that works on one platform is wrong on another. For a platform without a reference, verify its current requirements when needed. Separate hard limits, platform recommendations, and the author's targets.
+
+## From a thought to a post
+
+Each pass through this loop ends with something the user can react to, because people recognize the post they want faster than they can describe it.
+
+1. Find the material. Pull out the concrete things in what the user gave: a moment, an object, a line someone said, a number, a feeling they named. Those are the post, and the topic is only its label. When there is a topic and nothing concrete, such as “write about my pottery class”, ask for one moment in one or two questions.
+2. Open more angles than you need. An angle is what the post is about underneath its topic. For a pottery class it could be the handle that fell off, the half hour spent shaping it, or going back anyway. Come up with at least five before choosing. The first one or two are usually the ones every post on the topic already took, so include one that seems too small, too blunt or too odd.
+3. Write two or three drafts that differ in angle and in form, so that choosing between them is a choice about the post. Three rewordings of one idea count as one draft. Make one of them the take the user would not have asked for, and label each with its angle in a few words. The templates in the platform's reference are moves that worked: use one where it fits a draft's angle, and write at least one draft from no template.
+4. Say which draft you would post and why, in one sentence. Then the user picks one, mixes them, or rejects them all. After a rejection, ask what felt wrong and come back with a new angle instead of rewording the old ones.
+5. Refine what the user reacted to. Keep the lines they liked word for word. When they ask for more of something, such as funnier, sharper or shorter, push far enough that the change is obvious and let them pull it back. Cut around the line that makes the post alive instead of smoothing it.
+6. Check the chosen draft against the format facts in the platform's reference, then deliver what was asked for.
+
+Size the drafts to the post. Show whole drafts when one is short: a post for X, a caption, a title with its cover line. For a long body or a multi-image plan, show each angle as its title or cover plus its opening lines, and write the chosen one in full. On Xiaohongshu, Instagram and Pinterest a draft includes what the cover or first image shows. When the user asks for exactly one post, a package or files, do steps 1 to 3 yourself, deliver the strongest draft, and add one line naming another angle you would try.
+
+When the user brings a draft, the draft is the material. Say which line the post is really about, return a version built around that line that keeps their best wording, and add one bolder alternative. Every draft keeps the author's stance and anything they fixed, such as a title, a phrase or a length. Angle and form are what vary.
+
+## Take the risk in the writing
+
+A draft nobody could object to is a draft nobody remembers. These are the places to be bold.
+
+- Build on the detail only this author has, and cut the sentence any author could have written, such as “it was such a rewarding experience”.
+- Let the idea choose the form: one line, a list, a snatch of dialogue, a confession, a photo with four words. Change a template's order, merge two templates, or drop them when the idea has its own shape.
+- Open on the moment itself and stop when the point lands. Across the references, strong posts end on the last fact, the verdict or the joke, and almost none close with a lesson, a call to action or a question to the audience. Hook lines and hashtags differ by platform, so take those from the platform's reference.
+- Keep the author's stance at full strength. Leave out balance, marketing language and an uplifting ending that the author did not bring.
+- Prefer the sentence that sounds like this author, even when it is rough or odd, to a smoother one that could be anyone's.
+
+## Keep the author's facts and voice
+
+- Carry forward the current thesis, chosen title, protected phrases/examples, length target, private material, and edit scope. A selected title stays selected unless the user asks to revisit it or a concrete conflict requires attention. Reread the latest local source before changing it; do not restore stale wording from chat.
+- Retain characteristic phrasing, slang, fragments, roughness, and emotional intensity when intentional. A request for proofreading does not imply a polished rewrite.
+- Ground the post in supplied details. This is the one place to play safe: when a draft needs a detail the user has not given, ask for it or leave a bracketed gap such as [what did she say?] for the user to fill. Do not invent the author's experiences, quotations, events, or anyone's motives. Distinguish observed events, attributed statements, and interpretations. “I haven't seen evidence” does not mean “disproved”; “she says she moved on” does not establish her internal state.
+- A new angle can reorder, cut and reframe what the user said, but it cannot widen it. Before showing drafts, check every sentence in them that says something happened: the user's words must say it about that same person, thing or occasion. What they said about one does not carry over to the others. From “I finally passed once I stopped cramming the night before”, a draft can say they stopped cramming and passed. “Cramming is why I failed every time before” widens it to attempts the user never described, and “they implied it” does not make it theirs, however likely it sounds. Write the sentence in the scope the user gave it, cut it, or put a bracketed gap in its place. A note under the draft about what you assumed is lost when the user copies the draft.
 - Keep uncertainty natural: “我会想，她会不会……” may preserve voice better than repeated “这是我的解读” disclaimers. Keep detailed research limitations outside public copy.
 - For small edits, change only the requested passage or issue. For shortening, retain protected material; if it cannot fit, explain the constraint conflict and ask which requirement can change. For layout-only work, freeze the copy.
 
 ## Optional proofreading
 
-Check spelling, grammar, punctuation, awkward wording, and local flow. Make minimal corrections while preserving intentional informality, stance, and voice. Return corrected copy and briefly explain material changes; do not add a long edit report when the user asks for just the caption. Do not launch external fact-checking or alter factual claims under the guise of proofreading.
+Check spelling, grammar, punctuation, awkward wording, and local flow. Make minimal corrections while preserving intentional informality, stance, and voice. Return corrected copy, not a new package, and briefly explain material changes; do not add a long edit report when the user asks for just the caption. Do not launch external fact-checking or alter factual claims under the guise of proofreading.
 
 ## Optional fact-checking
 
@@ -37,15 +77,23 @@ For fact-check-only requests, give findings without rewriting the post unless as
 
 Without this optional mode, still avoid fabrication and preserve attribution. Verify any new factual claims needed for the writing task as required, or omit them; this does not establish that the supplied post was fact-checked. Claim verification only for the material actually checked. Keep the author's opinion forceful when requested while correcting unsupported assertions.
 
-## Adapt and deliver
+## Comparable-post research, when requested
 
-For Xiaohongshu posts, read [xiaohongshu.md](references/xiaohongshu.md). For other platforms, verify relevant current requirements when needed rather than applying Xiaohongshu conventions universally. Separate hard limits, platform recommendations, and the author's targets. Do comparable-post research only when requested; distinguish visible likes from unavailable clicks/shares and image posts from videos.
+The platform references already describe how strong posts read. Research further comparable posts only when requested. The one standing exception is the subreddit reading that the Reddit reference requires.
 
-For image cards or carousels, read [image-packages.md](references/image-packages.md). Establish full-text versus highlights from the brief, or ask if the difference is unresolved. Use available design/rendering tools without requiring another particular skill. Images and source research are optional; ordinary text work should not load the visual workflow.
+Record each sample's URL, date observed, format, visible metrics, and access limits. Compare like formats where possible. If only titles and likes are visible, analyze those; do not claim to have read the whole post or inspected an inaccessible cover. Missing clicks, views, saves, or shares stay missing. Likes cannot stand in for those metrics, and a few selected samples do not establish a platform-wide ranking.
 
-Deliver only the requested components: for example, title options, body, cover line, relevant topics, or an editable local file. Do not impose a fixed title count, hashtag count, length, tone, image count, or visual style. Keep private notes and sources separate from public copy. Keep agent working artifacts in a hidden working directory within the project; preserve requested output locations.
+Explain the observed choice that could help this post, such as a concrete subject in a title or a readable text hierarchy. Do not copy distinctive language, override the author's selected stance to chase engagement, or promise similar performance. If evidence is insufficient for the requested comparison, name that limitation and continue independent composition work.
 
-Use code for counts and text preservation. Resolve `<skill-dir>` to this skill's directory:
+## Deliver
+
+Deliver only the requested components: for example, title options, body, cover line, relevant topics, or an editable local file. A requested complete package usually holds title options, the selected title, body, cover line, and relevant topics, adjusted to what the platform's post is made of. Do not impose a fixed title count, hashtag count, length, tone, image count, or visual style.
+
+Keep private notes and sources separate from public copy. For a package delivered as files, use one simple editable source for title, body, cover line, and topics, with research notes clearly separated, and derive upload text from its latest version so a manual edit is not lost. Public text files contain only the requested public content, without source-review notes, labels, or private background carried over. Keep agent working artifacts in a hidden working directory within the project; preserve requested output locations.
+
+Read [image-packages.md](references/image-packages.md) when the user asks for image cards or a carousel to be made. Establish full-text versus highlights from the brief, or ask if the difference is unresolved. Use available design/rendering tools without requiring another particular skill. Planning in words what the media shows is part of drafting for the media-first platforms; rendering images and source research happen only on request. Select readable dimensions and pagination for the actual brief, verifying platform compatibility when needed. Keep the provenance of sourced images in a separate source record unless visible attribution is requested or required. Sourcing an image does not establish a license to reuse it; honor attribution requirements and never present sourced imagery as the author's own.
+
+Use code for counts and text preservation. State a count beside a draft only when the script returned it for that exact text, and count again after changing a word. Resolve `<skill-dir>` to this skill's directory:
 
 ```bash
 python3 <skill-dir>/scripts/check_post.py \
@@ -53,12 +101,12 @@ python3 <skill-dir>/scripts/check_post.py \
   --body-file body.txt --max-body 700
 ```
 
-These numbers are example author targets, not platform rules. Inputs are UTF-8 plain public text, without Markdown labels or editor notes. Include hashtags in `body.txt` only if they belong to the target being counted. The helper counts Unicode code points excluding whitespace, including punctuation and every emoji code point; this is not a grapheme or platform-weighted counter. Limits are optional; none are assumed. Exit codes: `0` checks passed, `1` length/coverage failed, `2` invalid input. It never edits files or assesses truth, voice, or visual quality.
+These numbers are example author targets, not platform rules. Take platform limits from the platform's reference. Add `--platform x` to weigh a post as X does, with the post as `--body-file` and `--max-body 280`, or `--platform xiaohongshu` to count a title as the Xiaohongshu web publisher does, with `--max-title 20`. Everything else, including a Xiaohongshu body, is counted as Unicode code points excluding whitespace, including punctuation and every emoji code point. No platform counts that way, so check the live editor when such a post is close to a limit. Inputs are UTF-8 plain public text, without Markdown labels or editor notes. Include hashtags in `body.txt` only if they belong to the target being counted. Limits are optional; none are assumed. Exit codes: `0` checks passed, `1` length/coverage failed, `2` invalid input. It never edits files or assesses truth, voice, or visual quality.
 
 ## Publishing, only when requested
 
-Preparing a package does not authorize publishing. If explicitly requested, use an available service tool or browser capability. Confirm the intended account, destination, final content, image order, and visibility from the brief and preview; ask only if material information remains unresolved. Existing authorization for that specific package is sufficient.
+Preparing a package does not authorize publishing. If explicitly requested, use an available service tool or browser capability. Confirm the intended account, destination, final content, image order, and visibility from the brief and preview; ask only if material information remains unresolved. Existing authorization for that specific package is sufficient. Before submitting, check the final image order, cover, public text and visibility in the editor itself. Where the editor links topics from a picker, as Xiaohongshu's does, select the actual candidates; a typed hashtag may not have become a linked topic.
 
 After an ambiguous submission result, inspect the destination before retrying to avoid duplicates. Stop and report an unresolved result if it cannot be determined safely. When login, verification, or tooling blocks publication, deliver the completed package and state the exact manual step needed. Never claim upload or publication from local preparation alone.
 
-Report the latest observed state: prepared, submitted/under review, or public visibility verified, with evidence when available. Prefer newer observed results over stale metadata; submission does not prove public visibility. Do not take live actions when evaluating a simulated publishing result.
+Report the latest observed state: prepared, submitted/under review, or public visibility verified, with evidence when available. Prefer newer observed results over stale metadata; submission does not prove public visibility. A management-page status such as Xiaohongshu's 「审核中」 supports submitted/under review, not public visibility verified. Do not take live actions when evaluating a simulated publishing result.
