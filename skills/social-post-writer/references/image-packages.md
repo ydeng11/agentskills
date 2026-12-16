@@ -6,12 +6,21 @@ Use only when images are requested. Text-only drafting and optional reviews do n
 
 - **Highlights:** selected points accompany the caption. Describe the cards as highlights; do not claim they contain the full post.
 - **Full text:** every agreed public segment appears in order, including punctuation and emoji. Determine whether the title, cover line, and topics belong in the images too. Exclude private notes and research records unless explicitly intended for publication.
+- **Split:** the cards and the caption carry different parts of one post, and nothing appears in both. This is the default for a guide or how-to: the procedure goes on the cards, and the why, the choices, a calendar or timeline, and any follow-up the author promised go in the caption. Run the coverage check on the card segments only.
 
 Write the full post first, and settle its wording with the author before the final layout; choosing a template is not approval of the copy.
 
 Keep that wording in one plain copy file the author can edit, such as `copy.md`. It holds the title, then one block per card (an optional heading, the body, and the photo file), then the caption-only lines and topics. If the author already has a format, such as a notes file with their own block labels, use theirs, labels included. Open questions go inline as `{{问：…}}` (see “Draw out details, stories, and feelings” in `SKILL.md`). Cards and caption are both generated from this file, so never send the author into layout source to change wording. When the file changes, regenerate cards and caption in the same pass and report what changed; don't ask first.
 
-Most cards need no heading; the cover always has one. Add a heading of your own only where the story turns, usually on one or two cards in a set of six. Headings the author wrote stay, whatever the count. A full-sentence heading is fine. Derive highlight cards from that text. Read the card text alone, in order: it should still follow one thread, with each card picking up from the last. Use complete sentences in card bodies. A card title should say something specific to this post, not label a topic or chop a phrase with a comma for effect. If a card has only a generic verdict to show, let the photo stand with a short caption or merge the card.
+In a set that tells a story or argues a point, most cards need no heading; the cover always has one. Add a heading of your own only where the story turns, usually on one or two cards in a set of six. Headings the author wrote stay, whatever the count. A full-sentence heading is fine. Derive highlight cards from that text. Read the card text alone, in order: it should still follow one thread, with each card picking up from the last. Use complete sentences in card bodies. A card title should say something specific to this post, not label a topic or chop a phrase with a comma for effect. If a card has only a generic verdict to show, let the photo stand with a short caption or merge the card.
+
+Reference cards, the kind people save to follow later (a how-to, a checklist, a schedule), are built the other way:
+
+- Number the sections, two or three to a card, and give each a heading that names the step and what it buys, such as 「五、打杈（影响结果量）」. Take the payoff from the author's notes, such as a rule or a number they gave, and never invent a benefit.
+- Steps are numbered fragments, not full sentences: 「长到 3cm 就抹掉，越早越好」.
+- Give each section one picture beside its steps: the author's photo of that step, or a simple diagram drawn for it, such as a pot in cross-section. A diagram is not a photo and needs no caption saying so.
+- The cover sums up the whole at a glance: the promise in large type, plus a short block of key facts or a difficulty rating.
+- Keep one template, with the same colors, heading style and picture position, on every card.
 
 Infer the mode from a clear request; ask once if the distinction remains material and unresolved. Do not silently choose highlights when the user asks for all the text. Freeze the latest approved copy for layout-only changes and record a source hash. Reread and refreeze after an authorized copy edit, then regenerate dependent outputs.
 
@@ -23,7 +32,7 @@ When the post already has a visual style, such as a published set or an earlier 
 
 Lay out each card's text in normal flow, for example as a column where the photo takes whatever height is left, not at fixed pixel offsets. Then longer text pushes the photo aside instead of running into it. Expect the author's edits to lengthen the text, and try the layout with a quarter more text before calling it done.
 
-After every render, check the geometry with code; a check that only looks for text past the card edge misses most failures. Every text box must sit inside the card and must not overlap another text box or a photo. Flag any card with more than about 15% empty height. Run `check_post.py` on the rendered segments so that a leftover placeholder such as `{emoji:捂脸}` fails before export.
+After every render, check the geometry with code; a check that only looks for text past the card edge misses most failures. Every text box must sit inside the card and must not overlap another text box or a photo. The one exception is a cover headline set on its photo: keep it off the photo's subject. Flag any card with more than about 15% empty area, counting a blank column beside a short list as well as blank height. Run `check_post.py` on the rendered segments so that a leftover placeholder such as `{emoji:捂脸}` fails before export.
 
 Plan page breaks around ideas, preserving the argument across cards. Add pages or rebalance type and spacing before dropping text. Fix an abrupt transition editorially only when copy edits are authorized. In layout-only mode, change composition rather than wording. Retain requested choices such as no headers or footers; do not introduce branding, page numbers, or citations by habit.
 

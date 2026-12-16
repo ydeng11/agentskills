@@ -1,6 +1,6 @@
 # Xiaohongshu / 小红书 posts
 
-Read this when the post is for Xiaohongshu (小红书, RedNote), whether it is one note, an adaptation from another platform, or a complete package. The limits were checked and the notes were read on 2026-12-12. Recheck a limit against its linked source when a note depends on it.
+Read this when the post is for Xiaohongshu (小红书, RedNote), whether it is one note, an adaptation from another platform, or a complete package. The limits were checked and the notes were read on 2026-12-12; the seventh template and the designed-cards variant come from notes read on 2026-12-16, outside the 26-note counts. Recheck a limit against its linked source when a note depends on it.
 
 Xiaohongshu is a feed of covers. A feed card shows the cover, the title, the author's name and the like count, and none of the body. A note cannot be published without at least one image or a video. The first image is the cover, and it decides whether anyone opens the note. So plan the media first: choose the cover, then the other images or the video beats, and write the body last, to carry only what the media does not.
 
@@ -36,6 +36,7 @@ The counts come from 26 notes read on the public web feed, each with at least 1,
 Wording:
 
 - Opinion and daily-life titles are something the author would say aloud. 14 of 26 are a first-person statement or reaction, such as 「今年冬天吃了很多三文鱼饭」.
+- Pick the title's register by what the reader gets, not by the topic. A plan the author is excited about is a daily-life note even when it holds a full itinerary, and its title is the feeling: 「我将要一个人去冰岛了啊哈哈哈哈哈哈」 drew 11.6K likes and 1,016 comments on a trip that had not happened yet. Use a search title only when the note is reference someone will use.
 - How-to and list titles are built for search: a keyword, 「｜」 and a promise. Numbers belong here: 6 of the 7 titles with a number are how-to or list notes.
 - The title names its subject. 11 of 26 contain a proper noun people search for, and only 2 give no searchable subject.
 - Bodies start on content. 0 of 26 open with a greeting, and 0 ask for a like or a follow.
@@ -62,7 +63,7 @@ Common advice that the strong notes do not follow: keeping text off the cover, h
 
 Each template is a move that worked in the posts cited under it. Never reuse an example's wording or subject. Lengths are what the source posts used.
 
-First decide where the content lives. When the words are the content, look at the first, second and fourth templates. When the pictures are, look at the third and fifth. The sixth is for video.
+First decide where the content lives. When the words are the content, look at the first, second, fourth and seventh templates. When the pictures are, look at the third and fifth. The sixth is for video.
 
 ### 亲历故事带立场 (a first-person story that takes a side)
 
@@ -103,6 +104,7 @@ First decide where the content lives. When the words are the content, look at th
 - Seen in: 「厦门旅游攻略｜三天两夜不绕路版🔥」, eleven memo screenshots and no sentence in the body ([布依孜则](https://www.xiaohongshu.com/explore/6a6a07a6000000000101f8ea), 1,804 likes, 1,633 收藏).
 - Why it worked: the title is the search query plus a promise, and the detail sits on images that look personal and are easy to save.
 - Vary it: put a cheat sheet on one to five cards and keep the body to one line, as a single-topic content account did with 「这么多Excel快捷键，建议收藏」 ([Excel随手记](https://www.xiaohongshu.com/explore/6b0aa394000000002a0278e9), 8,182 likes, 10.1K 收藏).
+- Vary it: for a how-to, design the cards instead of screenshotting a memo. Six cards in one template, each holding two numbered sections with a heading, a payoff in brackets, numbered fragments and one picture, plus a cover with the difficulty and the key needs. The caption carries the why, the variety picks and a calendar by region, none of which repeats a card. Seen in 「家庭种植小番茄｜新手攻略｜阳台种植」 ([园艺学长](https://www.xiaohongshu.com/explore/69a8725f000000001d011ba4), 1,176 likes, 1,549 收藏). Layout rules are in [image-packages.md](image-packages.md).
 
 ### 视频笔记：标题与封面分工 (a video note where title and cover share the writing)
 
@@ -111,6 +113,13 @@ First decide where the content lives. When the words are the content, look at th
 - Seen in: 「如果不提她 好像没有办法讲述我的青春...」, with the cover text 「30岁未婚独立女」 and 「真实记录见绝交十年的闺蜜」 ([飙马野人](https://www.xiaohongshu.com/explore/6affd523000000002301147e), 19.9K likes).
 - Why it worked: the title is a feeling with no keywords, and the cover supplies the facts.
 - Vary it: ask a question that promises a first-hand account, as in 「在程序员最吃香的那几年工作 是什么体验」 ([陈同学在上海](https://www.xiaohongshu.com/explore/6b0bf4e7000000001603c12b), 5,217 likes, 1,187 comments).
+
+### 说出口的计划 (a plan told as a feeling)
+
+- Suits: a trip, a move or a challenge that has not happened yet, which the author is excited or nervous about.
+- Shape: the cover is a text card repeating the title in three large lines, with one word marked. The title is the feeling said aloud. The body, 200 to 300 characters in the chat register, puts the two numbers that make it bold up front, such as the budget and a risky detail, then the plan as a day list, and closes by repeating one number. A refrain across the list carries the voice. Topics: up to 10, with mood words alongside the places.
+- Seen in: 「我将要一个人去冰岛了啊哈哈哈哈哈哈」, where every day of the list ends 「睡觉。」 until 「第六天：反正也要睡觉。」 ([大啾啾四处飞](https://www.xiaohongshu.com/explore/69116ba50000000007008b6c), 11.6K likes, 5,142 收藏, 1,016 comments).
+- Why it worked: the reader gets the author's nerve before the itinerary, and the refrain makes a plain list funny.
 
 ## Before publishing
 
