@@ -131,3 +131,16 @@ A fresh Sonnet agent regenerated the Sarasota post, with rendering, from `card-t
 Fixes applied: protect the author's title, heading, recommendations, person, and admissions in notes; target questions at the author's bare verdicts and expected-versus-found lines, including sharper comparisons, plus one post-level question; keep the author's verdict when its question goes unanswered; three new revision checks (added causal links, title payoff, layout talk); use the notes' block labels.
 
 Round 2 (`regen2/`, fresh agent) passed every one of those: it asked about the sand, the hotel turnaround, and the brisket, plus the friend question; it kept the brunch verdict, the cover title, and the admission; and it had no editor's notes and no false link. New issues: the lunch card is illustrated with the dinner sushi photo (with an honest caption), an awkward heading break on card 3, and the agent changed the theme despite the brief. The heading-count rule conflicted with "keep the author's headings"; the author's headings now win. One run per round, judged by the session agent and one Opus reviewer.
+
+## Photos, visual style, and publishing (2026-12-16)
+
+Closed the open regen2 issues and items 6–7 of `sarasota-session-improvements.md`, all as prose (no code check fits; the editor's counting rule is unknown):
+
+- A photo must show what its card describes; with no fit, go text-only, merge, or keep the admission. Never borrow another meal's photo.
+- Keep an existing visual style unless the author asks for a change.
+- A price or size without a unit blocks layout.
+- Publishing: a preflight in `xiaohongshu.md` (which browser and creator site hold the sign-in, upload JPGs exported with the render, a length margin since the editor counted 904 where the checker counted 768), then fill the draft and stop once before 发布, naming unset options. This replaces "Existing authorization … is sufficient", which contradicted the stop that worked.
+
+Not changed: the awkward heading break. "Keep names and important Chinese phrases together" already covers it; regen2 missed an existing rule.
+
+Test: one fresh Sonnet agent, plan only, no render, criteria written first (scratchpad `skilltest/out3/`). It made the lunch card text-only with "忘记拍照了", kept the published white/#22323C/Songti style, ran the preflight, and asked once before 发布 with account, order, title, visibility, and unset options. It also proposed checking for an existing live post first. One run, judged by the session agent; the full render path was not rerun.

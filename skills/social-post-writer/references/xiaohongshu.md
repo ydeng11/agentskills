@@ -112,6 +112,14 @@ First decide where the content lives. When the words are the content, look at th
 - Why it worked: the title is a feeling with no keywords, and the cover supplies the facts.
 - Vary it: ask a question that promises a first-hand account, as in 「在程序员最吃香的那几年工作 是什么体验」 ([陈同学在上海](https://www.xiaohongshu.com/explore/6b0bf4e7000000001603c12b), 5,217 likes, 1,187 comments).
 
+## Before publishing
+
+Check these once, before opening the editor:
+
+- Which browser you can control holds the author's sign-in, and which creator site they use: creator.xiaohongshu.com and creator.rednote.com sign in separately.
+- The upload files exist in a format and size the editor takes. Export them with the render, for example as JPGs under 10 MB, not at publish time.
+- The body plus topics leaves room under 1,000. One post counted 768 with `scripts/check_post.py` and 904 in the editor, topics included.
+
 ## Limits of this evidence
 
 - The 26 notes were picked on one day from the public web feed. All had already done well, so the counts describe these notes and do not show which trait causes engagement.

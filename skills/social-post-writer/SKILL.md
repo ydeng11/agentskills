@@ -94,6 +94,7 @@ Then revise once before delivering. Reread the whole post from the top as a stra
 - A “所以,” “因为,” or similar link that you added rests on a cause the notes don't give.
 - The title promises advice the body never delivers. Pay it off where the story earns it, usually near the end.
 - A line talks about the layout or the photos (“这里放的是…”). Cut it; captions under photos may name what is shown.
+- A price or size has no unit (per pound, each, per person). Ask before layout; a card can't go out with a bare number.
 
 Check the revised text against the notes again, since smoothing is where invented details get in. This pass is part of drafting from notes, not the optional proofreading below.
 
@@ -156,7 +157,7 @@ These numbers are example author targets, not platform rules. Take platform limi
 
 ## Publishing, only when requested
 
-Preparing a package does not authorize publishing. If explicitly requested, use an available service tool or browser capability. Confirm the intended account, destination, final content, image order, and visibility from the brief and preview; ask only if material information remains unresolved. Existing authorization for that specific package is sufficient. Before submitting, check the final image order, cover, public text and visibility in the editor itself. Where the editor links topics from a picker, as Xiaohongshu's does, select the actual candidates; a typed hashtag may not have become a linked topic.
+Preparing a package does not authorize publishing. If explicitly requested, use an available service tool or browser capability. Before you open the editor, settle the platform's preflight where its reference has one, such as “Before publishing” in [xiaohongshu.md](references/xiaohongshu.md), so one request to post takes one turn to a filled draft. Fill the draft and check the final image order, cover, public text and visibility in the editor itself. Where the editor links topics from a picker, as Xiaohongshu's does, select the actual candidates; a typed hashtag may not have become a linked topic. Then stop before the final publish button and ask once, naming the account, image order, title, visibility, and any option still unset, such as an originality statement or location. Publish on that yes.
 
 After an ambiguous submission result, inspect the destination before retrying to avoid duplicates. Stop and report an unresolved result if it cannot be determined safely. When login, verification, or tooling blocks publication, deliver the completed package and state the exact manual step needed. Never claim upload or publication from local preparation alone.
 
