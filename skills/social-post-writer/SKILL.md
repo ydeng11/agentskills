@@ -57,11 +57,62 @@ A draft nobody could object to is a draft nobody remembers. These are the places
 ## Keep the author's facts and voice
 
 - Carry forward the current thesis, chosen title, protected phrases/examples, length target, private material, and edit scope. A selected title stays selected unless the user asks to revisit it or a concrete conflict requires attention. Reread the latest local source before changing it; do not restore stale wording from chat.
-- Retain characteristic phrasing, slang, fragments, roughness, and emotional intensity when intentional. A request for proofreading does not imply a polished rewrite.
-- Ground the post in supplied details. This is the one place to play safe: when a draft needs a detail the user has not given, ask for it or leave a bracketed gap such as [what did she say?] for the user to fill. Do not invent the author's experiences, quotations, events, or anyone's motives. Distinguish observed events, attributed statements, and interpretations. “I haven't seen evidence” does not mean “disproved”; “she says she moved on” does not establish her internal state.
+- In a draft, retain characteristic phrasing, slang, fragments, roughness, and emotional intensity when intentional. Notes are different: see “Write from notes”. A request for proofreading does not imply a polished rewrite.
+- Ground the post in supplied details. This is the one place to play safe: when a draft needs a detail the user has not given, ask for it or leave a bracketed gap such as [what did she say?] for the user to fill; in a copy file, use the `{{问：…}}` marker from “Draw out details, stories, and feelings”. Do not invent the author's experiences, quotations, events, or anyone's motives. Distinguish observed events, attributed statements, and interpretations. “I haven't seen evidence” does not mean “disproved”; “she says she moved on” does not establish her internal state.
 - A new angle can reorder, cut and reframe what the user said, but it cannot widen it. Before showing drafts, check every sentence in them that says something happened: the user's words must say it about that same person, thing or occasion. What they said about one does not carry over to the others. From “I finally passed once I stopped cramming the night before”, a draft can say they stopped cramming and passed. “Cramming is why I failed every time before” widens it to attempts the user never described, and “they implied it” does not make it theirs, however likely it sounds. Write the sentence in the scope the user gave it, cut it, or put a bracketed gap in its place. A note under the draft about what you assumed is lost when the user copies the draft.
 - Keep uncertainty natural: “我会想，她会不会……” may preserve voice better than repeated “这是我的解读” disclaimers. Keep detailed research limitations outside public copy.
 - For small edits, change only the requested passage or issue. For shortening, retain protected material; if it cannot fit, explain the constraint conflict and ask which requirement can change. For layout-only work, freeze the copy.
+
+## Write from notes
+
+First decide what the author gave you. A **draft** is connected prose they mean to publish; preserve it as above. **Notes** are bullets, a brief, a brain dump, or short blurbs sorted under headings, even when the sentences are complete. Keep their facts, opinions, and any vivid phrase, but not their wording or order. Some things in notes are already the author's choice: keep a title or heading line they wrote, their recommendations, and their person (“我们” stays “我们”). Never remove an admission they wrote, such as “忘记拍照了”; it is part of the story. Tidying notes into headed sections is not writing a post.
+
+An **author revision** is text the author types or edits after seeing your draft, in chat or in the copy file, however rough or headed it looks. Treat it as their draft, not as notes. Keep their sentences, recommendations, comparisons, and emoji. Fix only plain typos, proper-noun casing, and spacing between Chinese and Latin text, and apply those fixes to cards and caption alike. Where the author typed a placeholder that names an emoji, such as `{emoji:捂脸}`, put in that emoji and say which one you chose. A word that looks wrong but could be deliberate, such as “肉价比”, is not a typo: ask about it. Ask about anything else you would change in a numbered list in your reply; don't rewrite it. (Inline `{{问：…}}` markers are only for drawing out new details; see the next section.) Keep the caption-only lines from the current copy file; if there are none, ask what the caption should be. Only the first input can be notes.
+
+Before drafting from notes:
+
+1. **Learn the voice** from the author's earlier posts when they are available in the project. Match how they connect and react, not the topic or the emotional pitch. If the project keeps a voice file, such as `voice.md`, read it. After each post is final, add to it what the author changed in your draft: the words they added, the lines they cut, and the comparisons they reached for.
+2. **Rebuild what happened.** Use the notes and any photo timestamps to work out the order, and what caused what. Check the order against every note and fix any that contradicts it; a misread order breaks the whole story. Plans that failed, choices regretted, and surprises usually carry it.
+3. **Choose one thread** and state it to yourself in a sentence. Give space to what serves it; mention the rest in passing or leave it out, and tell the author what you left out.
+
+While drafting:
+
+- **Make each paragraph grow out of the one before it**, through cause, time, contrast, or a question just raised. If paragraphs could swap places unnoticed, it is still a list. Joining items with “also,” “另外,” or “也很” does not connect them.
+- **Connect with facts, not filler.** Do not make up a motive, plan, feeling, or line of dialogue to smooth a join. If the notes only say “下午去沙滩就没买,” write that. When a link rests on your inference or on something seen in a photo, list it for the author to confirm, outside the copy.
+- **Earn each verdict, and keep the author's.** A bare “好吃,” “有特色,” or “很推荐” that you add says nothing. Support it with a detail from the notes or photos, or cut it. A recommendation the author wrote stays, in their words, with their detail attached. If an important verdict has no detail behind it, ask for one as described in the next section; never invent it. Prefer a comparison the reader already knows, such as a Costco price, a familiar beach, or something the size of a fist, over an adjective. “同样好吃” and “也很好吃” are the same empty verdict again; when a place has nothing else to say, give it half a sentence inside another paragraph.
+- **Write plain, adult sentences.** Simple words are good; a string of short, equal statements reads like a child's diary. Let sentences carry a reason, a turn, or a consequence, and vary their length.
+- **Avoid the usual AI look:** an emoji heading per place, clipped slogans split by a comma, groups of three, a summary that repeats the post, and a moral at the end.
+
+Guides, comparisons, and how-tos may need headings or lists because readers look things up. Use them for that reason, not as the default.
+
+Then revise once before delivering. Reread the whole post from the top as a stranger would, and rewrite what fails:
+
+- The subject jumps without a reason.
+- A name, size, or term matters before the reader knows what it is. A few words at first mention are enough.
+- The same advice or point appears twice. Keep it where the story has earned it; a title may still state it up front.
+- A sentence can be misread, or could appear in anyone's post about anywhere.
+- A “所以,” “因为,” or similar link that you added rests on a cause the notes don't give.
+- The title promises advice the body never delivers. Pay it off where the story earns it, usually near the end.
+- A line talks about the layout or the photos (“这里放的是…”). Cut it; captions under photos may name what is shown.
+
+Check the revised text against the notes again, since smoothing is where invented details get in. This pass is part of drafting from notes, not the optional proofreading below.
+
+## Draw out details, stories, and feelings
+
+Notes usually keep the facts and lose what made the day worth posting. Help the author recover it; never supply it yourself.
+
+- **Ask where it changes the post,** in this order: the author's own bare verdicts and “expected X, found Y” lines (“一开始没抱什么期待”, “沙踩着很舒服”); a turn in the story with no reaction; a card whose photo says more than its text. A comparison already in the notes can still be sharpened (“像拳头” may become something more vivid); ask for one rather than skipping it.
+- **Ask beside the line, not in chat.** Put each question in the copy file next to the line it serves, as `{{问：…}}`, and let the author answer in place. A question in chat tends to get a one-line reply; a question next to the sentence tends to get a sentence. Ask at most one per card and three per round, plus one post-level question in the caption block: what they would tell a friend going next week.
+- **Make each question concrete and easy to answer from memory.** Ask for one of these:
+  - a sense detail: what it tasted, felt, or sounded like (“brisket 嫩到什么程度？叉子一碰就散吗？”);
+  - a comparison the reader knows, for a size, a price, or a place (“colossal 拿在手里像什么？”);
+  - the moment it turned, meaning what they expected against what happened (“发现卖完的时候，第一反应是什么？”);
+  - a feeling in their own words, tied to one moment, not “开心吗”;
+  - what they would tell a friend going next week.
+- **Offer a sample answer only as a shape,** marked as an example, so the author can reply “like that, but…”.
+- **Use the answers in the author's words.** If they skip a question, keep what they already wrote, including a bare verdict of theirs, and drop only the detail you hoped to add. A verdict you proposed and they didn't back goes. Never fill the gap.
+
+Run the checker on the public text, the title, caption, and card text taken from the copy file, not on the copy file itself. The checker fails any text that still contains `{{…}}`, so an unanswered question can't reach a card or caption. Never strip a marker just to pass: answer it, or drop the sentence it belongs to.
 
 ## Optional proofreading
 
@@ -101,7 +152,7 @@ python3 <skill-dir>/scripts/check_post.py \
   --body-file body.txt --max-body 700
 ```
 
-These numbers are example author targets, not platform rules. Take platform limits from the platform's reference. Add `--platform x` to weigh a post as X does, with the post as `--body-file` and `--max-body 280`, or `--platform xiaohongshu` to count a title as the Xiaohongshu web publisher does, with `--max-title 20`. Everything else, including a Xiaohongshu body, is counted as Unicode code points excluding whitespace, including punctuation and every emoji code point. No platform counts that way, so check the live editor when such a post is close to a limit. Inputs are UTF-8 plain public text, without Markdown labels or editor notes. Include hashtags in `body.txt` only if they belong to the target being counted. Limits are optional; none are assumed. Exit codes: `0` checks passed, `1` length/coverage failed, `2` invalid input. It never edits files or assesses truth, voice, or visual quality.
+These numbers are example author targets, not platform rules. Take platform limits from the platform's reference. Add `--platform x` to weigh a post as X does, with the post as `--body-file` and `--max-body 280`, or `--platform xiaohongshu` to count a title as the Xiaohongshu web publisher does, with `--max-title 20`. Everything else, including a Xiaohongshu body, is counted as Unicode code points excluding whitespace, including punctuation and every emoji code point. No platform counts that way, so check the live editor when such a post is close to a limit. Inputs are UTF-8 plain public text, without Markdown labels or editor notes. Include hashtags in `body.txt` only if they belong to the target being counted. Limits are optional; none are assumed. It also fails text that still holds a placeholder or question marker: `{{…}}`, `emoji:` (as in `{emoji:捂脸}`), `TODO`, or `待补`. Exit codes: `0` checks passed, `1` length, coverage, or marker check failed, `2` invalid input. It never edits files or assesses truth, voice, or visual quality.
 
 ## Publishing, only when requested
 

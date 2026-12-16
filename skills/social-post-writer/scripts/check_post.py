@@ -37,6 +37,9 @@ _X_TOKEN = re.compile(
     re.DOTALL,
 )
 
+# Author placeholders ({emoji:捂脸}), copy-file questions ({{问：…}}) and TODOs never ship.
+UNRESOLVED_MARKER = re.compile(r"\{\{|\}\}|emoji\s*[:：]|TODO|待补", re.IGNORECASE)
+
 
 def count_characters(text):
     """Count Unicode code points except whitespace, including punctuation and emoji."""
@@ -104,6 +107,12 @@ def compare_segments(source, rendered):
     return errors
 
 
+def find_markers(label, texts):
+    """Name the texts that still hold a placeholder, without echoing their content."""
+    return [f"{label} {index} has an unresolved placeholder or question marker"
+            for index, text in enumerate(texts, start=1) if UNRESOLVED_MARKER.search(text)]
+
+
 def read_segments(path):
     segments = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(segments, list) or not segments:
@@ -167,6 +176,7 @@ def main():
                 conventions[label] = DEFAULT_CONVENTION
                 count = count_characters(text)
             report["counts"][label] = count
+            report["errors"].extend(find_markers(label, [text]))
             limit = getattr(args, f"max_{label}")
             if limit is not None and count > limit:
                 report["errors"].append(f"{label} length {count} exceeds limit {limit}")
@@ -181,6 +191,7 @@ def main():
                 "normalization": "strip edges and collapse whitespace runs to one space per segment",
             }
             report["errors"].extend(errors)
+            report["errors"].extend(find_markers("rendered segment", rendered))
     except (OSError, UnicodeError, ValueError) as error:
         parser.error(str(error))
 

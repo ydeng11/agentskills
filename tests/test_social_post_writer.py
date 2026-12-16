@@ -163,6 +163,27 @@ class PostCheckTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(json.loads(result.stdout)["coverage"]["source_segments"], 2)
 
+    def test_unresolved_markers_block_publication_text(self):
+        # Placeholders the author typed, and open-question markers from the copy file,
+        # must never reach a card or caption, even when length and coverage pass.
+        for text in ["吃完了 {emoji:捂脸}", "卖完了「emoji：震惊」。",
+                     "很推荐 {{问：哪里好吃？}}", "价格 TODO"]:
+            with self.subTest(text=text):
+                result = self.run_checker({"body.txt": text}, ["--body-file", "body.txt"])
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertTrue(json.loads(result.stdout)["errors"])
+        segments = json.dumps(["卖完了「emoji：震惊」。"])
+        result = self.run_checker(
+            {"source.json": segments, "rendered.json": segments},
+            ["--source-segments", "source.json", "--rendered-segments", "rendered.json"],
+        )
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertNotIn("震惊", result.stdout)
+
+    def test_real_emoji_and_braces_free_text_pass_marker_check(self):
+        result = self.run_checker({"body.txt": "卖完了😱，只能站着吃🤦"}, ["--body-file", "body.txt"])
+        self.assertEqual(result.returncode, 0, result.stdout)
+
     def test_invalid_inputs_never_report_success(self):
         files = {"empty.txt": " \n", "empty.json": "[]", "object.json": "{}",
                  "bad.json": "[", "number.json": '["Text", 3]',

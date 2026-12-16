@@ -95,3 +95,39 @@ Proofreading/fact-checking remain independent opt-in modes in the entrypoint and
 - No live-web fact-check or current platform-limit verification was performed. Review exercises used fictional sources supplied in their prompts; platform guidance instructs future use to verify current requirements when needed.
 - No independent model evaluation was performed. Behavioral results demonstrate this agent's interpretation of the instructions, not cross-model reliability.
 - Created the installable skill in this repository. Did not install it globally, commit, or change unrelated skill files.
+
+## 2026-12-14: writing from notes
+
+A real trip post came out as emoji-headed store listings with repeated generic praise. Cause: the skill protected the wording of rough notes as if they were a draft, and never asked for a thread or connected paragraphs. Added “Write from notes” to `SKILL.md`, a contrast example to `xiaohongshu.md`, and copy-before-layout guidance for cards.
+
+Checked with fresh agents given only the skill and the author's original brief, not the criticism; outputs judged by the primary agent, not by readers.
+
+- Round 1 (two models): the larger model produced one connected account but invented a motive to smooth a join. The smaller one misread the purchase order and kept generic praise. Tightened the order check and added “Connect with facts, not filler.”
+- Round 2 (two models): the larger model kept the order, invented no motive, and listed inferences for confirmation. The smaller one was connected but still placed the purchase at noon and ended on a summary. **Not fully reliable on the smaller model.**
+- Regression, round 1 wording only: proofreading changed two typos and nothing else; shortening kept the protected phrase within its limit; a second set of notes became a connected post with no added facts.
+
+### Comparison with rulesify writing skills
+
+Seven rulesify skills, this skill, and a plain rewrite with no skill each rewrote three texts once. Two model judges ranked the outputs and the untouched originals blind. No skill beat the plain rewrite, the judges often disagreed, and the top results were too close to separate with one run each. Every rewrite averaged better than the originals, so no outside skill was wired in.
+
+Instead, the closing reread became a required revision with named checks (terms explained, advice given once, misreadable lines), and blurbs under headings now count as notes. These last edits were applied by hand to the Sarasota post, then tried once with a fresh agent on the smaller model, using the invented headed-blurb draft. It treated the blurbs as notes, rebuilt the order, invented no motive, and listed its inferences for confirmation. The prose was connected but still a little flat. That is **one run**, judged by the primary agent.
+
+## Sarasota-session improvements, tested (2026-12-16)
+
+Applied items 1–4 of `sarasota-session-improvements.md` (author revisions are drafts, one copy file, keep the author's voice, flow layout with a geometry and placeholder check) plus a new "Draw out details, stories, and feelings" section. `check_post.py` now fails text that still holds `{{…}}`, `emoji:`, `TODO`, or `待补` (2 new tests, 13 total pass).
+
+Fresh Sonnet agents, text only, two cases, criteria written before the results (scratchpad `skilltest/criteria.md`):
+
+- Case A (first notes, `card-text.md`): round 1 put 3 concrete inline questions, invented nothing, and left the price unit open, but headed 5 of 6 cards. After the heading rule was tightened, round 2 headed 3 (cover plus 2 turns) and asked 2 questions.
+- Case B (author's hand edit of the agent's cards): both rounds kept every author sentence and fixed only casing, spacing, and emoji placeholders. Round 1 missed "肉价比". After the rule "a word that looks wrong but could be deliberate is not a typo: ask", round 2 asked about it (citing the wrong card number). Round 2 asked for the caption rather than assembling one from the cards.
+- Fixes between rounds: revision questions go in a numbered reply list while `{{问：…}}` is only for new details; placeholders that name an emoji get that emoji; the checker runs on public text, never on the copy file; most cards get no heading; a missing caption is asked about.
+- Still failing, not yet addressed: both case A runs dropped the author's admission "忘记拍照了". That is item 5 of the report (never remove an admission the author wrote).
+- Limits: two rounds of one run each, Sonnet only, no rendering, so the layout and geometry rules were not exercised.
+
+## Full regeneration test (2026-12-16)
+
+A fresh Sonnet agent regenerated the Sarasota post, with rendering, from `card-text.md` and the confirmed facts, in `sarasota-stone-crab/regen/`. Opus compared it with the published post; see `regen-comparison.md`. The upgrade improved the single copy file, layout, caption–card consistency, and keeping the admission. It still had these problems: questions aimed away from where the author later added detail, the author's brunch verdict dropped, the author's cover title replaced, a false "所以" link, an editor's note in public copy, and the title's advice never paid off.
+
+Fixes applied: protect the author's title, heading, recommendations, person, and admissions in notes; target questions at the author's bare verdicts and expected-versus-found lines, including sharper comparisons, plus one post-level question; keep the author's verdict when its question goes unanswered; three new revision checks (added causal links, title payoff, layout talk); use the notes' block labels.
+
+Round 2 (`regen2/`, fresh agent) passed every one of those: it asked about the sand, the hotel turnaround, and the brisket, plus the friend question; it kept the brunch verdict, the cover title, and the admission; and it had no editor's notes and no false link. New issues: the lunch card is illustrated with the dinner sushi photo (with an honest caption), an awkward heading break on card 3, and the agent changed the theme despite the brief. The heading-count rule conflicted with "keep the author's headings"; the author's headings now win. One run per round, judged by the session agent and one Opus reviewer.

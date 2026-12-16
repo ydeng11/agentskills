@@ -6,6 +6,16 @@ Xiaohongshu is a feed of covers. A feed card shows the cover, the title, the aut
 
 Find out what media the user has or can make: their own photos, screenshots, a video, or nothing. When the user has no image, the note still needs one. Use the editor's 文字配图 option, which turns typed text into an image, or make a text card with the claim in two or three large lines, or screenshot the user's own notes in a memo app.
 
+Short paragraphs still have to connect. For a trip, meal, or day out, default to one continuous account rather than a section per place. Put practical advice where the story earns it: “买 medium” lands after the reader sees why. An invented example of the difference:
+
+> **Notes:** 周六去看红叶，十点半到停车场满了，停镇口走二十分钟。路上吃了牛肉面，很好吃，汤很浓。到山脚一点多，人少了。推荐别赶早上。
+>
+> **Still notes:** 🍁 红叶很美，很推荐。🍜 路上的牛肉面也很好吃，汤很浓。🚗 停车场会满，建议错峰。
+>
+> **A post:** 十点半到的时候停车场已经满了，只能停在镇口，再走二十分钟进去。走到一半饿了，干脆先坐下来吃了碗牛肉面，汤很浓。就这么一耽搁，到山脚已经一点多，早上那批人反而散了。所以要是也没赶上早，不用急，先去吃面。
+
+The last version adds no facts. It only puts them in order and lets one lead to the next.
+
 ## Format facts
 
 "Publisher code" means checks read from the JavaScript of the official [web publisher](https://creator.xiaohongshu.com/publish/publish), without a login. The phone app may differ.
